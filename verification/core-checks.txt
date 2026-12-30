@@ -1,0 +1,14 @@
+Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+TensorWightman 29dc10e95a256338594ace80c7468d945cf5fea1
+TensorWightman input SHA-256 f9fcca8017e281a1e3ee48c833ca2ac0f7c2b67e5804625feb32d9d8b16b8d57
+TensorOS input SHA-256 bcb75974e4568ffc963b8ef36b9b9a77f0b41f0f2e6e8122a73146192899c83c
+Named axiom reports 583, no local warnings
+Axiom reports SHA-256 9ecdb40e696304c262feae5250fa1e7c8b900cc0a8159bf6fc37bb2e7c4516b5
+Client modules 442, safe declarations 6233, theorem declarations 4428
+No client axioms, unsafe or partial declarations
+Additional external dependencies selected for replay 5188
+All direct dependencies present in the base or the replay set
+Checking transitive dependencies
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+TensorOS kernel replay passed

@@ -1,0 +1,167 @@
+\section{The reverse construction}\label{s:reverse}
+
+\begin{theorem}[Euclidean partner]\label{thm:reverse}
+Every mixed Wightman hierarchy of the specified type admits a unique
+Euclidean hierarchy in full pairing. The partner satisfies reflection
+reality~\eqref{eq:reality}. No estimate across lengths is assumed.
+\end{theorem}
+\formal{\lean{Correspondence}{tensor_os_reverse}, \lean{TraceRigidity}{FullBoundary.left_unique}.}
+
+\subsection{From points to functionals}
+
+Start with the Wightman axioms. We use the point Schwinger function
+of~\cite{tw}, already real analytic off the coincidences, symmetric
+under permutations of sites and polarizations together, translation
+invariant and equal on ordered points to the Wick trace of the canonical
+spectral kernel. For this input the function is multilinear in
+polarizations. We first check the rotation law before expanding in
+a basis. A rotation in a time-space plane is implemented on these
+polarizations by the corresponding Euclidean turn, including the
+time phase. Such coordinate rotations generate $\SO(4)$. One can
+align successive spatial axes by plane rotations, leaving the last
+axis fixed by the determinant condition. Products give the required
+action on every slot. Evaluation on basis vectors now gives
+\eqref{eq:realcharts}.
+
+For each fixed word the canonical kernel has polynomial bounds in
+position and inverse cone margin. Order the points by Lemma~\ref{lem:axis}
+and use the ordered identity in that chart. The number of possible
+permutations and component words is finite, independently of the
+chosen rotation. Each weight has modulus at most one. This gives
+the fixed-order polynomial bound on $\Dist_n$. The integration
+argument of Section~\ref{s:factorial} defines
+\[
+                    S_i(f)=\int_{\Eu_n} A_i(x) f(x)\,\diff x
+                    \qquad (f\in\Sch_n^0).
+\]
+The absolute bound gives continuity on the subspace. The point laws
+and measure-preserving changes of variables give normalization,
+E1 and E3. Section~\ref{s:cov} gives the analytic pairing on the union
+of charts.
+\formal{\lean{SchwingerView}{point}, \lean{PolarizedRotations}{tilt_invariant},
+\lean{PlaneGeneration}{generated_iff}, \lean{PointCovariance}{rotation},
+\lean{PointCovariance}{construct}, \lean{ReverseSymmetry}{full}.}
+
+\subsection{Positivity for noncompact packets}
+
+At positive ordered points, the physical Gram representation
+in~\cite{tw} gives \eqref{eq:phases} with physical vectors on the
+left, after putting the phase $p_i$ into each vector. The support of
+an admissible Schwartz packet can approach the chamber wall at
+infinity. It would be insufficient to invoke a uniform positive gap
+on the entire support.
+
+Restrict each vector integral to a closed ball of radius $R$. On the
+intersection with the packet support there is a genuine positive
+margin by compactness. Thus one obtains a Bochner integral for
+each packet. Their Gram entries are the double integrals on the two
+balls of
+\[
+         \overline{f(x)}g(y)\,\epsilon_i
+                         A_{i^\vee j}(\theta x^\vee,y).
+\]
+The scalar integrand is absolutely integrable over the full product.
+Indeed the map to the joined configuration is measure preserving
+and $f^\sharp\ot g$ is flat there. Dominated convergence gives the
+entries of \eqref{eq:gram} as $R\to\infty$. Positivity passes to
+the limit in every finite matrix. This proves E2 without assuming
+integrability of the vector norms over unbounded supports. Reflection
+reality follows from the basic axioms.
+\formal{\lean{ReversePositivity}{entry_integrable}, \lean{ReversePositivity}{vector_limit},
+\lean{ReversePositivity}{positive}, \lean{ReversePositivity}{reality}.}
+
+\subsection{The cluster limit on the flat space}
+
+The spatial limit for positive-time states has to be extended to
+arbitrary translated products subject only to the flatness condition
+in E4. We give the details because uniformity in the displacement
+is important in this step.
+
+\lead{Simultaneous escape}
+For positive point states the physical Gram representation and the
+spacelike cluster theorem of~\cite{tw} give factorization under
+spatial displacement tending to infinity at each fixed extra time
+shift. To allow the time shift to escape as well, take the vectors
+$v(s)$ obtained by shifting a fixed positive word by $s\ge0$.
+Their inner product is $b(s+t)$ for a real nonnegative nonincreasing
+function $b$ on the positive axis. Indeed $b(2s)=\norm{v(s)}^2$
+and the shifts contract. Consequently
+\[
+        \norm{v(s)-v(t)}^2=b(2s)+b(2t)-2b(s+t)
+                       \longrightarrow 0
+        \qquad(s,t\longrightarrow\infty).
+\]
+There is a strong limit. Approximate it by one fixed $v(s_0)$
+and use unitarity of the spatial action to keep the error uniform.
+The vacuum mean is independent of $s_0$. This proves the required
+factorization when both the time shift and the spatial displacement
+escape. Neither one is required to grow faster.
+\formal{\lean{StrongTime}{later_limit}, \lean{MixedDecay}{mixed_of_spatial},
+\lean{MovingStates}{simultaneous}.}
+
+\lead{Integration in a sector}
+Consider translations $t$ with $\norm{t}\le2t^0$ along which
+$t^0$ and $|\mathbf t|_2$ both tend to infinity. At almost every
+$(x,y)$ the times are distinct within each block. Sort the two
+blocks, reflecting the first one as required in a Gram entry, and
+put $h(x)=1+\norm{x}$. A common shift of $h(x)$ raises a block
+to positive times. When $t^0\ge h(x)+h(y)$ the two raised blocks
+leave a further delay of $t^0-h(x)-h(y)$. Apply simultaneous escape
+to obtain the pointwise limit
+\[
+                     A_{ij}(x,y+t)\longrightarrow A_i(x)A_j(y).
+\]
+The required estimate has the form
+\begin{equation}\label{eq:sector}
+ |A_{ij}(x,y+t)|\le C
+           \left(\frac{1+\norm{(x,y)}}{\delta}\right)^N .
+\end{equation}
+The separation $\delta\le1$ is a lower bound for distances in
+the \emph{translated} configuration. The numerator uses the
+\emph{untranslated} positions. If $t^0\le h(x)+h(y)$, the sector
+restriction bounds $\norm{t}$ by a fixed multiple of
+$1+\norm{(x,y)}$ and the ordinary density estimate applies.
+Otherwise Cauchy--Schwarz and contraction bound the entry by the
+two raised point norms. Their reflected configurations have the
+same lower separation bound since each raised block starts at
+time at least one. Their sizes are bounded in terms of the
+untranslated positions alone.
+
+For an admissible translation the translated product is flat.
+Consequently, as a function of $(x,y)$, the fixed product $f(x)g(y)$
+has every jet zero at the preimage of each translated coincidence.
+The Taylor and decay argument leading to \eqref{eq:back} now uses
+the ordinary seminorms of this fixed product. It gives an integrable
+majorant independent of $t$ in \eqref{eq:sector}. Dominated convergence
+proves clustering of the joint pairing along all such admissible
+translations. The restriction to distinct times within each block
+has removed only a null set.
+\formal{\lean{SectorPoints}{point_cluster}, \lean{SectorBound}{sector_bound},
+\lean{SectorLimit}{sector_limit}.}
+
+\lead{All spatial translations}
+For a purely spatial displacement choose a coordinate of largest
+absolute value and its sign. One of the resulting six rotations
+by a signed angle $\pi/4$ places it in the specified sector, with
+both time and spatial magnitudes tending to infinity as the original
+distance grows. Rotate the tests and the tensor polarizations too.
+Flatness is preserved. The finite sums over polarizations and the
+finite cover by these choices give a single radius for E4. Empty
+blocks are covered by the same formulas or by normalization.
+\formal{\lean{SixSectors}{cover}, \lean{RotateLimit}{rotated_limit},
+\lean{ReverseCluster}{cluster}.}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:reverse}]
+These constructions give all the claimed properties. Two partners
+of the same $B$ have the same ordered trace by the canonical
+spectral representation. Their traces are real analytic on the set
+of distinct configurations. This set is connected because one may move
+the points one at a time through auxiliary distinct positions,
+avoiding the finitely many fixed points at each step. Real analytic
+uniqueness gives equality throughout, and the full pairing gives
+equality on every flat test. This argument even applies to two
+full pairings without a separate symmetry hypothesis on the
+competitor.
+\end{proof}
+\formal{\lean{TraceRigidity}{analytic_ordered}, \lean{TraceRigidity}{FullBoundary.trace},
+\lean{Correspondence}{Reverse.euclidean}.}

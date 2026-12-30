@@ -1,0 +1,107 @@
+\section{Finite real multiplets with time reflection}\label{s:cartesian}
+
+A field can come with a matrix action in a basis that has no tensor
+indices. How much additional work does its reconstruction require?
+Here we give a reduction using the compact formulation. All changes
+of coordinates in it are \emph{finite} on each input label.
+
+Index the multiplets by an arbitrary set. In each choose a real
+vector space $V=\R^m$, a continuous representation $D$ of $\SO(4)$
+and a diagonal matrix $H$ of signs such that
+\begin{equation}\label{eq:parity}
+ D(\theta R\theta)H=HD(R).
+\end{equation}
+This assumption concerns the representation. It does not impose a
+reflection identity on the correlation functions. A label $a$ now
+selects a multiplet and a basis vector. Use the product of its signs
+for the reflection of a word. Take joint compact functionals $X_a$,
+using $a$ also for a word. Require the unit, translations,
+permutations and
+\[
+ X_a(f\circ R)=\sum_u \prod_k D_k(R)_{u_k a_k}\ X_u(f),
+\]
+where $D_k$ is the representation at site $k$. Sum over basis choices
+in the same multiplets.
+
+\begin{theorem}[Reduction to Cartesian tensors]\label{thm:cart}
+There is a family of ordinary tensor powers and real coefficients
+$c_{iu}$ with finite rows such that the Cartesian array
+$P_i=\sum_u c_{iu}X_u$ has the compact symmetries. It has a left
+inverse on all words, also with finite rows. The following properties
+are equivalent before and after the change of labels.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The shell bound \eqref{eq:shell} on each finite alphabet.
+\item Positivity on chains, either in the full sense or in the
+real-part sense.
+\end{enumerate}
+Taking the positive representative commutes with the change. With
+the bound and full positivity there is a unique flat extension of
+the Cartesian array as in Theorem~\ref{thm:core}. It recovers all
+the supplied functionals, has a unique fully paired partner and
+transports clustering.
+\end{theorem}
+
+\begin{proof}
+Extend $D$ to $O(4)$ by $\widetilde D(U)=D(U\theta)H$ on the other
+component. Equation~\eqref{eq:parity} gives multiplicativity.
+Take one column $h_j(U)=\widetilde D(U)e_j$. Use Haar probability
+measure and for strings $\alpha,\beta$ of equal length $r$ form
+\[
+ v_{j,\beta,\alpha}=\int_{O(4)}
+          \prod_{\ell=1}^r U_{\alpha_\ell\beta_\ell}\ h_j(U)\,\diff U .
+\]
+Include $r=0$. For a fixed column the span of these vectors contains
+$e_j$. Indeed a linear functional annihilating the span gives a
+continuous function of $U$ orthogonal to all coordinate polynomials.
+The polynomials contain constants and separate points. Approximate
+the function itself uniformly to conclude that its square has zero
+integral. Full support gives vanishing at the identity. Now use
+finite-dimensional separation. In particular one finite sum suffices
+to represent $e_j$ exactly.
+\formal{\lean{OrthogonalMoments}{moments}, \lean{TensorMoments}{expansion},
+\lean{ParityAction}{column}, \lean{ParityAction}{enough}.}
+
+Left invariance of the integral gives
+\[
+ \widetilde D(R)v_{j,\beta,\alpha}
+   =\sum_\gamma \prod_\ell R_{\gamma_\ell\alpha_\ell}\,
+     v_{j,\beta,\gamma}.
+\]
+At $R=\theta$ the right side is just the vector times its Cartesian
+sign. Use the multiplet, $j,r,\beta$ as species and $\alpha$ as
+polarization. The components of the vectors give the one-site
+coefficients. Take products over the sites to define $c_{iu}$.
+The last display gives precisely the tensor law and puts the sign
+in the right place in each reflected pair. Taking products of the
+expansions of $e_j$ gives the inverse formula on the input. These
+formulas hold for values in any complex vector space.
+\formal{\lean{TensorMoments}{intertwine}, \lean{ParityAction}{signed},
+\lean{CartesianSymmetry}{Invariant.rotate}, \lean{CartesianSpan}{resolve},
+\lean{CartesianDecoder}{decode_combine}.}
+
+For any fixed finite alphabet in the target, only finitely many
+letters of the source occur. If $L$ bounds the absolute row sums
+used at one site, the loss on a word is at most $L^n$. This is
+absorbed in $D$ of \eqref{eq:shell}. Apply the same argument to the
+inverse. For positivity the reflected forms are related by congruence,
+since the coefficients are real and have the required signs. Apply
+the inverse to each entry to recover the original forms. The argument
+also applies to their Hermitian parts. The remaining assertions
+follow by Theorem~\ref{thm:core} and the equivalence of cluster
+conditions.
+\end{proof}
+\formal{\lean{CartesianDecoder}{growth_iff}, \lean{CartesianGram}{gram_lift},
+\lean{CartesianPairing}{positive_iff}, \lean{CartesianPairing}{real_iff},
+\lean{CartesianReconstruction}{lift_part},
+\lean{CartesianReconstruction}{Invariant.reconstruct}.}
+
+The representation-theoretic principle is classical. See the
+Peter--Weyl exercises in~\cite[Section IV.9]{morel}. For a compact
+Lie group, a faithful finite-dimensional representation and its dual
+generate all irreducibles by tensor products~\cite[Corollary 20.3(ii)]{ist}.
+The vector representation here is self-dual. The direct proof keeps
+track of the parity, both finite changes of coordinates and the
+constants in the field problem. It gives no effective bound on the
+largest rank needed to recover a given label. Section~\ref{s:agreement}
+will also compare the \emph{physical} changes of coordinates. These
+involve Wick phases even though the coefficients here are real.

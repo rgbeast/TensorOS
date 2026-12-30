@@ -1,0 +1,207 @@
+\section{An ordered density from Euclidean functionals}\label{s:local}
+
+We start with a fixed word length. A point evaluation of a distribution
+is not available at the start of this argument. In particular one cannot
+use a norm bound on a reflected point to prove that this point exists.
+
+\subsection{One complex gap}
+
+Factor the null space of \eqref{eq:gram} out of the finite packet
+span and complete to a Hilbert space $\CalH_E$. Denote the state
+of a packet shifted forward in time by $t\ge0$ by $v_a(t)$.
+Translation invariance gives a kernel of a sum,
+\[
+               \ip{v_a(s)}{v_b(t)}=K_{ab}(s+t).
+\]
+Continuity of translations on Schwartz tests gives norm continuity
+by expanding squared differences. On every arithmetic progression,
+the squared norms $b_j=\norm{v_a(t+jh)}^2$ have polynomial growth
+by continuity of a single distribution on translated tests. They
+satisfy $b_j^2\le b_{j-1}b_{j+1}$ by Cauchy--Schwarz. Any strict
+increase forces a geometric lower bound, or contradicts the inequality
+directly if preceded by a zero. Thus $\norm{v_a(t)}\le\norm{v_a(0)}$.
+The same reasoning applies to finite sums. In particular the shift
+preserves null classes.
+
+For positive integers $N$ form the entire vector functions
+\[
+ P_{a,N}(z)=\exp(-Nz)\sum_{k\ge0}\frac{(Nz)^k}{k!}v_a(k/N).
+\]
+On grouping terms of the same total degree, the binomial theorem
+and the kernel identity give, for $\re z\ge0$,
+\[
+ \norm{P_{a,N}(z)}^2
+    =\ip{v_a(0)}{P_{a,N}(2\re z)}\le\norm{v_a(0)}^2.
+\]
+For real $t>0$ the weights have mean $t$ and variance $t/N$ in
+$k/N$. Continuity and the uniform norm bound give norm convergence
+to $v_a(t)$. To prove local uniform convergence in the open half-plane,
+suppose local Cauchy convergence fails. Pair differences along two
+subsequences against unit vectors detecting the failure on a compact
+set. The vectors can vary with the pair. Scalar Vitali convergence
+from the real interval gives a contradiction. We have obtained a
+holomorphic continuation of $K_{ab}$ bounded by
+$\norm{v_a(0)}\norm{v_b(0)}$ on $\re z>0$.
+
+This construction uses the reflected form before any physical
+Hamiltonian has been obtained. The general passage from reflection
+positivity to symmetry representations has a substantial literature,
+including Klein and Landau~\cite{kl}. Here we use the one-gap estimate
+to control Fourier modulations of localized tests.
+\formal{\lean{OneGap}{E2.hankel}, \lean{OneGap}{E2.one_gap},
+\lean{OneGap}{GapBranch.unique}.}
+
+\subsection{A bound for localized waves}
+
+Fix a finite $T$ and a rank bound $p$ there. At length $n\ge1$, assume
+for the moment that
+\begin{equation}\label{eq:window}
+ |S_j(f)|\le \alpha\beta^l(l!)^\gamma P_{ls}(f)
+ \quad(1\le l\le 2n,\ j\in T^{[l]}).
+\end{equation}
+Such constants always exist at a fixed $n$. Each continuous linear
+functional on the subspace is bounded by a finite maximum of ambient
+seminorms up to a constant, and the list of words is finite. The
+constants can depend on $n$ at this point.
+
+Take a center $x$ with $\norm{x}\le R$, $R\ge1$, and all successive
+time gaps at least $16\rho$, where $0<\rho\le1$. Localize by a
+product $\chi$ of smooth cube cutoffs of width $\rho$ centered at the
+sites, equal to one at the center. Write $\xi$ for a purely imaginary
+real-linear form on $\Eu_n$ with its operator norm.
+
+\begin{lemma}[Wave estimate]\label{lem:wave}
+Normalization, E1, E2 and \eqref{eq:window} give
+\begin{equation}\label{eq:wave}
+       |S_i(\chi\exp\xi)| (1+\norm{\xi})^{8n}
+             \le A(n,R,\rho)^n .
+\end{equation}
+For fixed $\alpha,\beta,\gamma,s,p$ one may majorize $A$ by a
+polynomial in $n,R,\rho^{-1}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Choose a cut.}
+Set $\eta=\rho/(2R)$. Use the time direction and its three rotations
+towards a spatial coordinate with sine $\eta$. For a cut before
+one site translate the whole suffix in one such direction, allowing
+the suffix to be the whole list. One of the resulting frequencies
+$\lambda$ satisfies
+\begin{equation}\label{eq:detect}
+              \norm{\xi}\le 16 n\eta^{-1}|\lambda|.
+\end{equation}
+Indeed subtracting two suffix directions recovers the corresponding
+single-site direction. Subtract the time part of each rotated
+direction and divide by $\eta$ to obtain the spatial axes. If $M_0$
+is the largest absolute frequency, an axis costs at most $4M_0/\eta$.
+Sum over $4n$ coordinates.
+
+Rotate this direction to time and use \eqref{eq:rotation}.
+The number of terms is at most $(4^p)^n$, with coefficients of
+modulus at most one. The change of coordinates multiplies sup norms
+by at most four. The choice of $\eta$ keeps the time order on the
+support. In fact the time gap between two centers is reduced to at
+least $16\rho\sqrt{1-\eta^2}-2R\eta$. With the rotated cutoff
+width at most $4\rho$ per site there is room for a positive seam of
+$2\rho$. By moving the origin in time we can write the localized
+pairing, up to a phase, as a reflected left packet against a right
+packet shifted by this amount. The left packet may be empty.
+
+\emph{Modulate after differencing.}
+Put $M=(2s+8)n$. In the high-frequency case $|\lambda|>M\pi$ take
+$h=\pi/|\lambda|$, so $Mh\le1$. Write $T_h\psi(y)=\psi(y-h e_0)$
+for simultaneous right-block translation. Replace its unmodulated
+cutoff $\psi$ by $(T_h-1)^j\psi$, then multiply by the original
+modulation. Denote the one-gap continuations by $F_j(z)$,
+$0\le j\le M$. The packet may cease to be a sitewise product.
+The phase under $T_h$ is $-1$. First for real gaps and then by
+holomorphic uniqueness,
+\begin{equation}\label{eq:flip}
+ F_{j+1}(z)=-F_j(z+h)-F_j(z),\qquad
+ 2F_j(z)=-F_{j+1}(z)-\big(F_j(z+h)-F_j(z)\big).
+\end{equation}
+It is important that the difference is taken before the modulation.
+
+Here are bounds sufficient to track the order. For $N=2ns+M$, one
+can use
+\[
+              L=1+256n\rho^{-1}(N+1)^3 .
+\]
+The cutoff derivative estimate through order $N$ has a fixed factor
+per site and a factor $L$ per derivative. It follows by taking products
+of smooth one-dimensional flat exponential cutoffs, rescaling by
+$\rho$ and using the product rule. For a $j$th finite difference use
+the fundamental theorem of calculus $j$ times. This costs $(hL)^j$,
+also after differentiating the cutoff. The shift of the support costs
+at most one in radius. Applying the product rule to the modulation
+costs at most $4\norm{\xi}$ per derivative in the new frame.
+Use \eqref{eq:window} for each of the reflected squares. Their
+lengths are at most $2n$, and the square roots in the one-gap
+estimate give a factor $(hL)^j$ from the two copies of the right
+packet. Thus
+\[
+ |F_j(z)|\le B(hL)^j,\qquad
+ B\le P(n,R,\rho^{-1})^n (1+\norm{\xi})^{2ns}.
+\]
+Here $P$ denotes a polynomial majorant. The support weights cost
+at most $(17R+4\rho+1)^{O(ns)}$ and the differentiated products
+a fixed power per site of $L+4$. The positive part of the factorial
+exponent costs at most $(2n)^{2n\max(\gamma,0)}$ per reflected
+norm square. These contributions all fit into $P^n$.
+
+\emph{Gain inverse powers.}
+Take $d=\rho/(M+1)$. Cauchy's estimate bounds a horizontal increment
+on $\re z>(m+1)d$ by $h/d$ times the supremum on $\re z>md$.
+Using \eqref{eq:flip} inductively gives
+\[
+ |F_j(z)|\le B(hL)^j(hL+h/d)^m
+      \quad(j+m\le M,\ \re z>md).
+\]
+Set $j=0$, $m=M$ and evaluate at the available seam. The product
+$(hL+h/d)(1+|\lambda|)$ is at most
+$(1+\pi)(M+L+d^{-1})$. In the low-frequency case including zero,
+$1+|\lambda|\le1+M\pi$, so the undifferenced bound alone suffices.
+By \eqref{eq:detect} the conversion from $\lambda$ to $\xi$ costs
+at most $(1+16n/\eta)^M$. This leaves $M-2ns=8n$ inverse powers.
+\end{proof}
+\formal{\lean{FiniteOrders}{finite_window}, \lean{FrequencyFrame}{select},
+\lean{WaveTransport}{rotated_cut}, \lean{Oscillation}{Estimates.decay},
+\lean{WaveCost}{coefficient}, \lean{WaveDecay}{WindowGrowth.wave_decay}.}
+
+\subsection{Removing the cutoff}
+
+Temporarily extend $S_i$ from the flat subspace to the ambient
+Schwartz space by Hahn--Banach. Multiplication by $\chi$ makes the
+answer independent of the extension. Use the Euclidean Fourier
+pairing $2\pi\mi\langle v,x\rangle$ on the flattened space. The
+norm of the corresponding covector dominates each $|v_j|$, and
+\[
+ (1+\norm{\xi_v})^{-8n}
+       \le\prod_{j=1}^{4n}(1+v_j^2)^{-1},\qquad
+ \int_{\R^{4n}}\prod_{j=1}^{4n}(1+v_j^2)^{-1}\,\diff v=\pi^{4n}.
+\]
+Fourier inversion of the localized functional therefore gives a
+continuous density $A_\chi$ bounded by $(\pi^4 A)^n$.
+For two cutoffs one has $A_\chi\psi=A_\psi\chi$ pointwise, by
+testing the same localized distribution and using continuity.
+The quotients $A_\chi/\chi$ agree where defined. Positive cutoffs
+can be added to cover a compact support, where one divides the test
+by their sum. Thus the resulting $A_i$ represents $S_i$ on the entire
+strictly ordered chamber. The center value obeys the same bound
+since $\chi(x)=1$. At $n=0$ take $A_\varnothing=1$.
+\formal{\lean{PatchDensity}{local_mask}, \lean{OrderedRecovery}{WindowGrowth.point_bound},
+\lean{OrderedRecovery}{E2.ordered}.}
+
+For admissible positive points let $v_i(x)$ be the strong limit of
+packet states with unit integral, unit $L^1$ norm and shrinking
+support at $x$. Evaluate inner products of two approximants using
+the continuous ordered density. All mixed limits exist and for a
+fixed point yield the Cauchy property and independence of the
+approximants. In particular,
+\begin{equation}\label{eq:point}
+ \ip{v_i(x)}{v_j(y)}=\epsilon_i A_{i^\vee j}(\theta x^\vee,y),
+ \qquad \ip{\Om}{v_i(x)}=A_i(x).
+\end{equation}
+Here $\Om$ denotes the normalized empty packet. This construction
+also gives norm continuity of the point states.
+\formal{\lean{PointStates}{state_limit}, \lean{PointStates}{point_inner}.}

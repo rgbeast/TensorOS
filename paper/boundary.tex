@@ -1,0 +1,191 @@
+\section{From a temporal boundary to spectral support}\label{s:boundary}
+
+Until now the spatial sites have remained real. The boundary argument
+in this section works with any per-word bound
+\begin{equation}\label{eq:polynomial}
+        |G_i(\vx,z)|\le C_i
+     \big(1+\norm{\vx}+\norm{z}+\sigma^{-1}\big)^{N_i}
+\end{equation}
+for $0<\sigma\le1$ bounded by every successive real gap. In particular
+\eqref{eq:temporal} suffices. Along the way we keep the quantitative
+constants when the stronger estimate holds.
+
+\subsection{A common weak limit}
+
+For $u_1<\cdots<u_n$ let $Y_j=(u_j,0,0,0)$. The temporal wave on
+real $x$ at height $sY$ is
+\[
+ W_i(x+\mi sY)=G_i(\vx,su-\mi x^0),\qquad s>0 .
+\]
+It is holomorphic on the complex lines $x+\zeta Y$ for $\im\zeta>0$,
+with the corresponding statement above weakly ordered base heights.
+Denote its pairing against a joint Schwartz test by $J_Y(s,f)$,
+suppressing the word. Holomorphic smearing on compact subdisks follows
+by the polynomial majorant. Real translation of the line differentiates
+the \emph{test}. Cauchy--Riemann gives
+\begin{equation}\label{eq:rayderivative}
+          \partial_s J_Y(s,f)=J_Y(s,-\mi\,\partial_Y f).
+\end{equation}
+The wave is evaluated with the unreflected ordering. No derivative
+in a spatial direction of $G_i$ is needed.
+
+Here is a useful quantitative version of the boundary argument.
+If the pairings at the tests $(-\mi\,\partial_Y)^j f$, $0\le j\le N+1$,
+are bounded by $C_f s^{-N}$ for $0<s\le1$, then
+\begin{equation}\label{eq:raybound}
+                  |J_Y(s,f)|\le 3^{N+1} C_f.
+\end{equation}
+Put $s=v^2$. Initially one can bound by $C_f v^{-(2N+1)}$.
+If two successive pairings have bounds $A v^{-(2m+3)}$ and
+$B v^{-(2m+3)}$, integration from $v$ to $1$ using
+\eqref{eq:rayderivative} and the factor $2v$ bounds the first by
+$(A+2B)v^{-(2m+1)}$. At power one the same integral removes the
+singularity. This proves \eqref{eq:raybound}. Applying the argument
+also to the first derivative test makes the derivative bounded.
+Thus the weak limit exists with error $O_f(s)$. All constants for
+a fixed word and direction are bounded by continuous seminorms of
+$f$, giving a tempered limit.
+
+To compare directions $Y,Y'$ move along $sY$ above $tY'$ for
+$0<t\le1$. The constants for the estimate in $s$ may be chosen
+uniformly in $t$. Indeed the base adds no negative time gaps and has
+bounded size. Its boundary at $s=0$ is the interior value at $tY'$.
+The difference between the pairing at $sY+tY'$ and at $tY'$ is
+therefore at most $C_f s$. Set $s=t$ and interchange the directions.
+This gives the same limit $T_i$ on every strict temporal ray.
+\formal{\lean{RayLimits}{equation}, \lean{RayLimits}{error},
+\lean{BoundaryRate}{limit_bound}, \lean{TimeBoundary}{Continues.common},
+\lean{TimeBoundary}{Continues.tempered}.}
+
+For \eqref{eq:temporal} take $u_j=j-1$. We have $\norm{Y}\le n$.
+For $0<s\le1$ the wave satisfies
+\[
+ |W_i(x+\mi sY)|
+   \le (D_2\,12^q)^{n^2}(1+\norm{x})^{qn}s^{-qn}.
+\]
+Use $N=qn$ and $w=q+8$. Integrating costs the same product weight as
+in Section~\ref{s:local}, with $8n$ extra powers and integral
+$\pi^{4n}$. All derivatives up to $N+1$ and all weights up to
+$N+8n$ fit into the square of order $nw$. The directional derivatives
+cost at most $(2^n)^{nw}$, since $n\le2^n$. Combining the resulting
+bounds with \eqref{eq:raybound} gives, for example,
+\begin{equation}\label{eq:limitbound}
+  |T_i(f)|\le \big(3^w D_2\,12^q 4^w\pi^4\big)^{n^2} P_{nw}(f).
+\end{equation}
+The extra derivative used to establish convergence does not enter
+the bound on the limit. Division by $p_i$ and the conversion
+in Section~\ref{s:axioms} give the proposed \eqref{eq:out}.
+\formal{\lean{SchwartzGrowth}{uniform_boundary},
+\lean{SchwartzGrowth}{TimeBoundary.growth}.}
+
+\subsection{The weak boost equation}
+
+The half-space support bounds obtained directly from temporal
+directions involve energy but cannot alone impose causality. We
+derive a transport equation for the boundary in the Euclidean
+polarization convention.
+
+Fix a spatial unit vector $d$. On each event let
+\[
+       Vx=(d\cdot\vx,0),\qquad Hx=(0,x^0d),\qquad
+       L_A f(x)=\diff f_x(Ax).
+\]
+The generator $V-H$ is a Euclidean rotation and $V+H$ a real boost.
+Write $c_{ij}$ for the derivative at zero of $R_{ji}$ on this
+rotation subgroup. Differentiating \eqref{eq:rotation} gives
+\begin{equation}\label{eq:euclideanward}
+            S_i(L_{V-H}f)=\sum_j c_{ij}S_j(f).
+\end{equation}
+For compact tests off the diagonals the orbit differentiates in the
+Schwartz space by the fundamental theorem of calculus, with all
+derivatives supported on a common compact set for small angles.
+Both the orbit and its derivative are flat, so any continuous
+extension used in the differentiation gives the same result.
+
+Now $f$ can be an arbitrary smooth compact test. Fix strictly
+increasing $u$ and define
+\[
+       J_i(z;f)=\int G_i(\vx,u-\mi z x^0) f(x)\,\diff x .
+\]
+Use the open set of $z$ for which the real parts remain strictly
+ordered over the whole support of $f$. Compactness gives openness
+and holomorphic smearing, and the entire real line is in this set.
+The same set suffices for the derivatives below. For small nonzero
+real $r$ take $z=\mi r$, so the affine transformation is
+$y^0=u+rx^0$, $\mathbf y=\vx$. Transport a test by its inverse and
+apply \eqref{eq:euclideanward} in the ordered chamber. The common
+Jacobian cancels. With
+$D_{u,d} f(x)=\diff f_x((0,u_jd)_{j=1}^n)$, the result is
+\begin{equation}\label{eq:scale}
+ J_i(z;L_V f)-r^2J_i(z;L_H f)-rJ_i(z;D_{u,d}f)
+            =r\sum_j c_{ij}J_j(z;f).
+\end{equation}
+In fact the vector under the inverse derivative at the transformed
+point has time component $(d\cdot\vx)/r$ and spatial component
+$-(u+rx^0)d$. Multiplication by $r$ gives the three terms on the
+left. Omitting the offset $u$ here would change the identity.
+
+Substitute $r=-\mi z$ in \eqref{eq:scale}. Holomorphic uniqueness
+in the component containing the real axis takes the equality to
+$z=1$. Replace $u$ by $su$ and send $s\downarrow0$. The affine term
+is $s$ times a pairing of a fixed test with a finite limit. We obtain
+\begin{equation}\label{eq:ward}
+             T_i(L_{V+H}f)=-\mi\sum_j c_{ij}T_j(f).
+\end{equation}
+Schwartz cutoff approximation extends this to all joint tests.
+For a fixed species word, evaluation on any boost orbit of tests
+now satisfies a finite constant-coefficient linear system. In
+particular, simultaneous vanishing of all components is preserved
+by every real boost. This consequence suffices here.
+\formal{\lean{ScaleEquation}{rescaled}, \lean{ScaleContinuation}{continued},
+\lean{BoundaryWard}{TimeBoundary.ward}, \lean{Ward}{Ward.stable}.}
+
+\subsection{Intersection of boosted half-spaces}
+
+Write $\ell_Y(k)=\sum_j k_j\cdot Y_j$ using the Minkowski pairing.
+For each strict temporal $Y$ the Fourier transform of $T_i$ is
+supported in $\ell_Y\ge0$. To see the sign, take a compact Fourier
+test $\phi$ supported where $\ell_Y<0$. Compare a shift from height
+$s$ to $s+a$ with multiplication of the test by
+$\exp(a\ell_Y)$. The pairings agree. This identity follows by real
+translation first and then holomorphic uniqueness in a strip, with
+the exponential on the compact test. It uses only one complex line.
+The seminorms of the tilted test decay exponentially in $a$ up to
+powers, whereas the large-height bound from \eqref{eq:polynomial}
+is polynomial. Let $a\to\infty$ and then $s\downarrow0$.
+
+The same calculation in linearly changed coordinates, followed
+by the vanishing consequence of \eqref{eq:ward}, imposes the
+corresponding inequalities in every boosted frame. They persist
+for weakly increasing $u$ by closure. In difference coordinates
+the phase reads
+\[
+  \ell_Y(k)=q_1^0 u_1+\sum_{j=2}^n q_j^0(u_j-u_{j-1}).
+\]
+A constant height of either sign gives zero total energy in every
+frame, hence zero total momentum. A unit upward step at site $j$
+gives nonnegative energy of $q_j$ in every frame. This is equivalent
+to $q_j\in\Cone$. For a compact test outside the intersection a finite
+subcover and localization implement the support argument. At one
+site only the zero total momentum condition remains.
+\formal{\lean{RayCarrier}{halfspace}, \lean{RayTransport}{support},
+\lean{BoostCone}{Positive.carrier}, \lean{BoostCone}{spectral}.}
+
+\subsection{The first spacetime tube}
+
+Set $B_i=p_i^{-1}T_i$, with the coordinate transport understood.
+Support \eqref{eq:spectrum} now permits use of the canonical
+Fourier--Laplace kernel of~\cite{tw}. In particular this gives joint
+holomorphy on $\tub_n$ and the boundary value for all approaches
+through its imaginary cone. The temporal slices agree with
+$p_i^{-1}W_i$ by uniqueness of the one-direction boundary problem
+applied at each fixed strict height. Thus at ordered Euclidean points
+\[
+                       p_i F_i(Dx)=A_i(x).
+\]
+This is the ordered pairing. The passage through the supported
+distribution is essential. Equality of weak limits on the temporal
+rays alone would leave tangential approaches uncontrolled.
+\formal{\lean{SpectralExtension}{TimeTrace.identify},
+\lean{SpectralExtension}{TimeBoundary.extension},
+\lean{OsterwalderSchrader}{OSGrowth.extension}.}

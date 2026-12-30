@@ -1,0 +1,313 @@
+\section{Holomorphy in all time variables}\label{s:newton}
+
+Let $G_i(\vx,z)$ denote the desired time continuation, with
+$\vx=(\vx_1,\ldots,\vx_n)$ real and
+$\re z_1<\cdots<\re z_n$. We first produce it with no estimate as
+the boundary is approached. We then introduce uniform growth exactly
+where it changes the argument.
+
+\subsection{A rational interpolation formula}
+
+For one additional time gap $\zeta$ with $\re\zeta>0$, write
+$\zeta=(1+w)/(1-w)$. In the unit disk use a rescaling of the
+Takenaka--Malmquist functions~\cite{takenaka},
+\[
+ b_a(w)=\frac{w-a}{1-aw},\qquad
+ P_m^*(w)=\prod_{j<m} b_{a_j}(w),\qquad
+ B_m^*(w)=P_m^*(w)\frac{1-a_m^2}{1-a_m w}.
+\]
+The stars here distinguish the rational functions from seminorms
+and distributions. Choose $a_m$ to maximize $|P_m^*|$ on $[0,1/8]$.
+For $m>0$ the $m$th forward difference of the monic polynomial
+$\prod_{j<m}(w-a_j)$ at step $1/(8m)$ equals $m!/(8m)^m$.
+The absolute coefficient sum of the difference is $2^m$. Since
+$0<1-a_jw\le1$ on this interval, we get
+$|P_m^*(a_m)|\ge (16\ee)^{-m}$. This includes $m=0$. The nodes
+are distinct, have a limit point inside the disk and correspond to
+real gaps in $[1,2)$.
+
+For data $f_j$ at the nodes let $D_0(k)=f_k$ and, for $k>m$,
+\[
+ D_{m+1}(k)=
+  \frac{(1-a_m a_k)D_m(k)-(1-a_m^2)D_m(m)}{a_k-a_m},
+ \qquad L_m f=D_m(m).
+\]
+The recursion is triangular, so $L_m f=\sum_{j\le m}w_{mj}f_j$
+with real weights. Its inverse gives
+$f_k=\sum_{m\le k}B_m^*(a_k)L_m f$. We need two bounds for the
+\emph{same} functional.
+\begin{align}
+ \sum_{j\le m}|w_{mj}|&\le (96\ee)^m,\label{eq:stencil}\\
+ |L_m f|&\le 2B\quad
+    \text{if }f_j=F(a_j),\ F\text{ holomorphic and }|F|\le B
+                  \text{ on the disk}.\label{eq:analytic}
+\end{align}
+For the first, the ratio
+$|B_j^*(a_k)|/|P_j^*(a_j)|$ is at most two. Solving the triangular
+system for $P_m^*(a_m)L_m f$ costs at most $3^m$ times the supremum
+of the data, by summing the geometric series of previous costs.
+The lower bound on $|P_m^*(a_m)|$ yields \eqref{eq:stencil} with
+room to spare. For \eqref{eq:analytic} apply the contour identity
+\[
+ D_m(k)=\frac{1}{2\pi\mi}
+  \int_{|w|=r}\frac{F(w)}{P_m^*(w)(w-a_k)}\,\diff w ,
+  \qquad k\ge m,\quad 1/8<r<1 .
+\]
+It follows by induction from Cauchy's formula and the displayed
+recursion. For each \emph{fixed} $m$, the modulus of the finite product
+tends uniformly to one on circles as $r\uparrow1$. This proves the
+second estimate. Finally, on $|w|\le R<1$ one has
+\begin{equation}\label{eq:diskbasis}
+             |B_m^*(w)|\le2\big((1+R)/2\big)^m .
+\end{equation}
+\formal{\lean{MonicDifference}{monic_lower}, \lean{GreedyNodes}{lower},
+\lean{HardyStencil}{interpolate}, \lean{HardyWeights}{total_weight},
+\lean{HardyContour}{analytic_bound}.}
+
+\subsection{Reflecting at a median gap}
+
+Take a positive half-spacing $0<d\le1$ and mark a subset of the
+successive gaps. Starting with time $d$, each step adds $2d$ and,
+if marked, an additional positive variable. A common translation
+will restore the original time origin. For $k$ marks, apply the
+tensor product of the $L_{m_j}$ to the resulting real samples of
+$A_i$. Write $c_{\mathbf m}$ for the coefficient.
+
+Cut at a median mark. Translate to the seam, reverse and reflect the
+left part, and take the linear combinations prescribed by the
+functionals strictly on either side. Their real weights allow complex
+conjugation of the left vector in the Gram pairing. The cut variable
+itself occurs as one extra positive time shift, so its complex
+continuation is bounded by the product of the two vector norms.
+Use \eqref{eq:analytic} there. Each squared norm expands as a
+coefficient of a reflected double word, with the new middle gap
+unmarked. Phases from the tensor indices have modulus one. This gives
+\begin{equation}\label{eq:cut}
+        |c_{\mathbf m}|^2\le4|c_L|\,|c_R|.
+\end{equation}
+If the child lengths are $p,q$ and their mark counts are $i',j'$,
+then
+\begin{equation}\label{eq:counts}
+ p+q=2n,\qquad i'+j'=2k-2,\qquad i',j'\le k .
+\end{equation}
+When $k$ is even it is possible for one child to have $k$ marks.
+Induction on a strict decrease in the number of marks would fail.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.87cm,
+  site/.style={circle,fill=white,draw=textblue,line width=.65pt,
+               text=textblue,minimum size=5.8mm,font=\sffamily\footnotesize,inner sep=.3pt},
+  label/.style={font=\sffamily\small,text=muted},
+  active/.style={fill=linkgreen,draw=linkgreen},
+  gap/.style={draw=linegray,line width=.85pt}]
+\draw[gap] (-2,2.4) -- (2,2.4);
+\foreach \t/\s in {-2/1,-1/2,0/3,1/4,2/5}
+  \node[site] at (\t,2.4){\s};
+\foreach \t in {-1.5,.5,1.5}
+  \fill[active] (\t,2.4) circle (1.65pt);
+\draw[linkgreen,thick] (-.5,2.13) -- (-.5,2.71);
+\node[label,above] at (-.5,2.71) {cut};
+\node[label,anchor=east] at (-2.6,2.4) {five sites};
+\node[label,anchor=west] at (2.6,2.4) {four marks};
+\draw[->,muted] (-1.5,1.94) -- (-3.45,1.09);
+\draw[->,muted] (1,1.94) -- (3,1.09);
+\draw[gap] (-5,.6)--(-2,.6);
+\draw[gap] (.5,.6)--(5.5,.6);
+\foreach \t/\s in {-5/1,-4/2,-3/2,-2/1,.5/5,1.5/4,2.5/3,3.5/3,4.5/4,5.5/5}
+  \node[site] at (\t,.6){\s};
+\foreach \t in {-4.5,-2.5,1,2,4,5}
+  \fill[active] (\t,.6) circle (1.65pt);
+\foreach \t in {-3.5,3} \draw[muted,dashed] (\t,.25) -- (\t,.95);
+\node[label] at (-3.5,-.14) {four sites, two marks};
+\node[label] at (3,-.14) {six sites, four marks};
+\end{tikzpicture}
+\caption{A median cut in a word with all gaps marked. Numbers track
+the original sites. A dot means an active gap. Each new seam
+(dashed) has only its fixed spacing. The right child retains all
+four marks.}\label{fig:cut}
+\end{figure}
+\formal{\lean{Separation}{stamp_eq}, \lean{RealSchedules}{closed},
+\lean{RealSchedules}{axis}.}
+
+\subsection{Fixed length and finite depth}
+
+Use induction on a depth parameter $l$ and bound magnitudes by
+exponentials, including zero magnitudes. By \eqref{eq:counts},
+\begin{equation}\label{eq:contract}
+        \tfrac12(2^{i'}+2^{j'})\le\tfrac34\,2^k
+                          \le e^{-1/4}2^k .
+\end{equation}
+At each cut every degree in a child is the copy of a degree in the
+parent. Thus every entry remains bounded by
+$M=\sum_j m_j$ of the original multi-index. The \emph{sum} of the
+degrees need not remain bounded by $M$.
+
+At depth at most $l$ the lengths are at most $2^l n$. The sampled
+extra gaps belong to $[1,2)$, and the fixed half-spacing remains $d$.
+When the original spatial sites vary on a compact set, all the
+configurations needed up to this depth belong to compact subsets of
+the ordered chambers at finitely many lengths. Continuity supplies
+a bound there. At a leaf with $k'$ marks, \eqref{eq:stencil} costs
+at most $\exp(8k'M)$. Using $k'\le2^{k'}$, \eqref{eq:cut} and
+\eqref{eq:contract} up to the root gives
+\[
+       |c_{\mathbf m}|\le C_l\exp(8\cdot 2^k e^{-l/4}M).
+\]
+Branches reaching zero marks terminate with no further degree cost.
+For any $\eps>0$ choose $l$ making the multiplier of $M$ at most
+$\eps$. This choice is independent of $M$. It puts no useful
+restriction on $C_l$ as $\eps\downarrow0$.
+
+On every compact subpolydisk choose $\eps$ small enough that
+\eqref{eq:diskbasis} gives normal convergence of
+\begin{equation}\label{eq:series}
+                \sum_{\mathbf m} c_{\mathbf m}
+                                  \prod_{j=1}^k B^*_{m_j}(w_j).
+\end{equation}
+At a grid of nodes the series reduces to the triangular interpolation
+formula in each coordinate. With the other variables at real samples,
+one-gap holomorphy identifies the result on the first real gap.
+Continue in this way, holding already treated variables at arbitrary
+positive real gaps. The one-variable identity theorem at each step
+recovers all real data. The compact bounds also give joint continuity
+in the real spatial parameters by convergence on the determining
+grid and normal families.
+
+On marking all $n-1$ gaps write $\zeta_j=z_{j+1}-z_j-2d$.
+For any prescribed times with strictly increasing real parts, $d$
+can be chosen small enough. Translation invariance on the real slice
+and uniqueness give compatibility between different choices of $d$.
+The result depends only on the differences of the complex times.
+The zero- and one-site cases have no extra gaps. We have proved
+the following qualitative assertion.
+\begin{proposition}\label{prop:qualitative}
+Under normalization, E1 and E2 the ordered trace has a unique
+continuation $G_i(\vx,z)$, jointly continuous in the real spatial
+sites and the complex times and holomorphic in the latter on
+$\re z_1<\cdots<\re z_n$.
+\end{proposition}
+\formal{\lean{FiniteReflection}{ClosedUnderCuts.subexponential},
+\lean{SmallGrowth}{ClosedUnderCuts.holomorphic},
+\lean{TemporalTrace}{E2.temporal}, \lean{TemporalTrace}{Trace.unique}.}
+
+\subsection{Real analyticity in all coordinates}
+
+A finite set of small rotations preserving order on a neighborhood
+gives four independent time directions. Using \eqref{eq:rotation}
+and Proposition~\ref{prop:qualitative}, each of these directions
+at each site admits bounded holomorphic slices with a common local
+radius. We explain how to combine them, to make explicit the extra
+argument needed for joint real analyticity.
+
+Suppose the first variables have been extended to a complex ball
+of radius $R$ and the next one has bounded holomorphic slices for
+the previous variables real. Shrink the neighborhoods and rescale
+the new variable to the disk. With $B$ a common bound, its
+$m$th interpolation coefficient has size at most $2B$ for real
+previous variables, by \eqref{eq:analytic}. On the complex ball
+the sample functions are holomorphic, so the coefficient is
+holomorphic and bounded by $B e^{8m}$ by \eqref{eq:stencil}.
+To improve this bound at $\norm{v}<R/256$ use the line
+\[
+                         z\longmapsto \re v+128z\im v .
+\]
+It stays in the ball on the closed unit disk and reaches $v$ at
+$z=\mi/128$. The harmonic function $\re(z^2-2\mi z)$ is nonnegative
+on the real diameter and at least one on the upper semicircle.
+Multiply the coefficient by $\exp[-8m(z^2-2\mi z)]$ and apply the
+maximum principle on the half-disk. As
+$8(2/128-1/128^2)<\log(8/7)$, the resulting bound at $v$ is
+$2B(8/7)^m$. On $|w|\le1/4$ the basis contributes at most
+$2(5/8)^m$. The product is summable. Induction over the real basis
+gives joint real analyticity, extended by \eqref{eq:realcharts}
+to all distinct sites under E3.
+\formal{\lean{HalfDisk}{two_constants}, \lean{CrossCoefficients}{BranchData.piece_le},
+\lean{OrderedAnalyticity}{E2.real_analytic}.}
+
+\subsection{The quantitative estimate}
+
+Now assume \eqref{eq:fac}. For spatial radius $R$, set
+$L=1+R+d^{-1}$. Every real node word of length $n$ in the recursion
+has sites of norm at most $R+4n$, since each base gap is at most
+two and each additional sampled gap is less than two. The same
+statement holds with the \emph{new} length after a reflection.
+The resulting real bound is
+\begin{equation}\label{eq:seed}
+                   |A_i|\le \big(C(nL)^b\big)^n .
+\end{equation}
+Indeed use the localized estimate in Section~\ref{s:local} with
+width $d/8$ and radius enlarged to at least one. Alternatively use
+\eqref{eq:diagonal} and the vacuum in \eqref{eq:point}, increasing
+the constants to absorb $4n$. In both cases $C>0$ and $b\in\N$
+are independent of the length and the positions.
+
+Set $A=\log(C L^b)$ and $J=(M+5)^2$. At depth zero the logarithmic
+cost in the exponential bound is at most $n(A+b\log n)+kJ$, by
+\eqref{eq:stencil}. At depth $l$ we bound the same cost from above by
+\begin{equation}\label{eq:depth}
+              n\big(A+b(\log n+l)\big)+k+2^k e^{-l/4}J .
+\end{equation}
+For the induction take the mean of the two child exponents and add
+$\log 2$ by \eqref{eq:cut}. The mean length is $n$ and each child
+length is at most $2n$, so $\log(2n)\le\log n+1$ pays for the
+length change. The mean mark count is $k-1$, which pays for
+$\log 2$. Estimate \eqref{eq:contract} takes care of the last term.
+The initial bound uses $k\le2^k$. This verifies \eqref{eq:depth}
+even at arbitrarily unbalanced cuts in the number of sites.
+
+Take $l=\lceil 4(k+2\log(M+5))\rceil$. The last term is at most one,
+and hence
+\begin{equation}\label{eq:degree}
+ |c_{\mathbf m}|\le
+    \underbrace{\exp\!\left(n(A+b(\log n+4k+1))+k+1\right)}_{C_*}
+                           (M+5)^{8bn}.
+\end{equation}
+The degree $8bn$ is paid once in \emph{total} degree.
+\formal{\lean{SharpBalance}{induction_bound}, \lean{LinearDegree}{ClosedUnderCuts.total_growth},
+\lean{UniformTemporal}{OSGrowth.sites}.}
+
+Let $D_1=8bn$ and choose $H\ge2$ such that
+$2+(1+|\zeta_j|)^2/\re\zeta_j\le H$ for every extra gap.
+By the Cayley identity and \eqref{eq:diskbasis}, one can use
+$2u^{2m_j}$ as an upper bound on each basis factor, where
+$u=1-1/(2H)$. Split the geometric factor $u^{2M}$ into two halves.
+The first pays for the polynomial, using
+\[
+ (M+5)^{D_1}u^M\le
+            5^{D_1} 2D_1!\,(1-u)^{-D_1-1}.
+\]
+For instance, majorize $(M+1)^{D_1}$ by
+$D_1!\binom{M+D_1}{D_1}$ and sum over $M$. The other half sums
+over independent indices. Thus the magnitude of \eqref{eq:series}
+is at most
+\begin{equation}\label{eq:expense}
+       C_*\,5^{D_1}\,2D_1!\,(2H)^{D_1+1}(4H)^k.
+\end{equation}
+Putting the full degree separately on each index would have made
+the order quadratic.
+
+\begin{proposition}[Temporal bound]\label{prop:temporal}
+For $0<\sigma\le1$ below or equal to all successive real time gaps put
+$W=1+\norm{\vx}+\norm{z}+\sigma^{-1}$. If \eqref{eq:seed} holds
+uniformly for the scheduled real words, then
+\begin{equation}\label{eq:temporal}
+ |G_i(\vx,z)|\le D_2^{n^2} W^{qn},
+ \quad q=64b+16,\qquad D_2=(40+C+8b+\ee)^q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $d=\sigma/4$. Then $\re\zeta_j\ge \sigma/2$, $L\le4W$ and
+$H=10W^3$ suffices. For $U=(40+C+8b+\ee)^n W$, use $n\ge1$,
+$k\le n$ and
+\[
+ D_1!\le U^{2D_1},\quad 4H\le U^4,\quad
+ C_*\le U^{n(1+7b)+2}.
+\]
+For the last estimate use $C,L,n\le U$, $e^{4k+1}\le U^5$ and
+$e^{k+1}\le U^2$. Substitution in \eqref{eq:expense}, with
+$5,2\le U$, gives an upper bound $U^{(64b+16)n}$. This gives
+\eqref{eq:temporal}.
+\end{proof}
+\formal{\lean{TotalMajorant}{TotalGrowth.disk_bound}, \lean{CommonRadius}{TotalGrowth.bound},
+\lean{NewtonExpense}{expense_le}, \lean{UniformTemporal}{OSGrowth.uniform_temporal}.}

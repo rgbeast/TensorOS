@@ -1,0 +1,26 @@
+endpoint	query	pages	rows	unique_public	reported_totals	incomplete_flag
+repositories	is:public Osterwalder language:Lean in:name,description,readme	1	89	89	89	False
+repositories	is:public Wightman tensor in:name,description,readme language:Lean	1	29	29	29	False
+repositories	is:public Osterwalder Wightman Lean in:name,description,readme	1	50	50	50	False
+repositories	is:public Wightman spinor language:Lean in:name,description,readme	1	24	24	24	False
+repositories	is:public Schwinger reconstruction language:Lean in:name,description,readme	1	21	21	21	False
+repositories	is:public OSReconstruction in:name,description,readme	1	20	20	20	False
+repositories	is:public Osterwalder Schrader formalization in:name,description,readme	1	85	85	85	False
+issues	repo:OpenRSI-Foundation/physics-commons Osterwalder	1	33	33	33	False
+issues	repo:OpenRSI-Foundation/physics-commons OSReconstruction	1	1	1	1	False
+issues	repo:OpenRSI-Foundation/physics-commons Schwinger Wightman	1	4	4	4	False
+issues	repo:OpenRSI-Foundation/physics-commons Wightman tensor	1	16	16	16	False
+issues	repo:OpenRSI-Foundation/physics-commons "linear growth" Schwinger	1	5	5	5	False
+issues	repo:OpenRSI-Foundation/physics-commons "PC-141" updated:>=2026-12-28	1	42	42	42	False
+code	OsterwalderSchraderAxioms extension:lean	6	600	379	558,588,677	False
+code	EToROSIIStatement extension:lean	1	10	10	10	False
+code	Wightman spinor extension:lean	2	120	120	120,123	False
+code	Schwinger Wightman tensor extension:lean	4	362	362	341,362	False
+code	tensor covariance ForwardTube extension:lean	1	58	58	58	False
+code	Schwinger tensorEntry extension:lean	1	0	0	0	False
+code	Schwinger Malmquist extension:lean	1	0	0	0	False
+code	Schwinger Newton Wightman extension:lean	1	11	11	11	False
+code	global_so13_tensor_tube_covariance extension:lean	1	2	2	2	False
+code	Schwinger DiagonalGrowth extension:lean	1	0	0	0	False
+code	Schwinger Wick phase tensor extension:lean	1	59	59	59	False
+code	Schwinger SO4 Tensor Wightman extension:lean	1	81	81	81	False

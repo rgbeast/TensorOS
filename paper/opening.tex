@@ -1,0 +1,210 @@
+\thispagestyle{first}
+\pdfbookmark[0]{Tensor Osterwalder–Schrader reconstruction}{start}
+\begingroup
+\setlength{\parindent}{0pt}\raggedright
+{\sffamily\bfseries\small\color{linkgreen}MATHEMATICAL PHYSICS
+\hspace{1em}\textperiodcentered\hspace{1em}PREPRINT\hspace{1em}\textperiodcentered\hspace{1em}30 DECEMBER 2026\par}
+\vspace{4mm}
+{\sffamily\bfseries\fontsize{21.8}{26.0}\selectfont\color{textblue}
+Tensor Osterwalder--Schrader reconstruction\\
+and a criterion for factorial growth\par}
+\vspace{2mm}
+{\sffamily\large\color{muted}A Lean formalization in four spacetime dimensions\par}
+\vspace{6mm}
+{\sffamily\bfseries\large Grigory I. Rubtsov\par}
+{\sffamily\small\color{muted}Institute for Nuclear Research of the Russian Academy of Sciences\par
+\href{https://orcid.org/0000-0002-6106-2673}{ORCID 0000-0002-6106-2673}\par}
+\vspace{4.5mm}{\color{linegray}\hrule height .65pt}\vspace{4.5mm}
+\endgroup
+\begingroup\fontsize{11.35}{14.6}\selectfont
+\noindent\textbf{Abstract.}
+We reconstruct mixed Wightman distributions of Hermitian bosonic tensor
+fields from Euclidean functionals on joint Schwartz tests flat on the
+coincidence diagonals. Each species carries a finite tensor power of the
+vector representation. The proof constructs the analytic continuation,
+derives the Lorentz law including component mixing, and gives a Wick
+integral on the full flat test space. The reflected packet Hilbert space
+is unitarily identified with the physical one.
+
+We distinguish two bounds. A Laplace restriction estimate characterizes
+the exact range of the correspondence. The factorial bound of
+Osterwalder and Schrader gives quantitative continuity of the Wightman
+distributions with differential order linear in the number of sites.
+We characterize this factorial hypothesis by a sequence of finite
+tables for each finite set of species. The entries are integer parts
+of reflected packet readings at rational centers, capped at the level
+number. The least parameter passing all inequalities in a table stays
+bounded precisely under factorial growth. Failure forces divergence
+on one finite set of species. The equivalence uses no cluster axiom.
+
+We compare the resulting distributions, symmetries and closed
+field operators with Boston's earlier Lean construction in
+\emph{Aperanton}. We characterize the part determined by its
+reflected form. Products of independent massless Gaussian fields
+give exact growth exponents and separate the hypotheses even with
+clustering. We recover the forward statements of the scalar project
+\emph{OSReconstruction} in three spatial dimensions.\par
+\endgroup
+
+\vspace{3mm}
+\noindent{\small\sffamily\color{muted}\textbf{Keywords}\enspace
+Reflection positivity, Euclidean Green functions, analytic continuation,
+Wightman distributions, tensor fields, proof assistants.\par}
+
+\vfill
+\hypertarget{roadmap}{}
+\pdfbookmark[1]{Guide}{toc}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\noindent{\sffamily\bfseries\color{textblue}Guide to the paper}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}rXr@{}}
+\toprule
+\textsf{Sections}&\textsf{Question}&\textsf{Page}\\
+\midrule
+\ref{s:aim}--\ref{s:axioms} & Which tensor data and which pairing? & \pageref{s:aim}\\
+\ref{s:levels} & How can one test growth with capped readings? & \pageref{s:levels}\\
+\ref{s:local}--\ref{s:factorial} & How do point values and flat test estimates control each other? & \pageref{s:local}\\
+\ref{s:newton}--\ref{s:boundary} & How is the tempered boundary constructed? & \pageref{s:newton}\\
+\ref{s:cov}--\ref{s:positive} & How are the Wightman axioms proved? & \pageref{s:cov}\\
+\ref{s:reverse}--\ref{s:range} & Which Euclidean data occur, and how is the inverse defined? & \pageref{s:reverse}\\
+\ref{s:hilbert} & What do Euclidean states tell us about the spectrum? & \pageref{s:hilbert}\\
+\ref{s:cores}--\ref{s:cartesian} & How do compact tests and general real multiplets fit? & \pageref{s:cores}\\
+\ref{s:gaussian} & Which growth costs are sharp for Gaussian products? & \pageref{s:gaussian}\\
+\ref{s:multi}--\ref{s:scope} & Where do the constructions agree, and what is verified? & \pageref{s:multi}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\clearpage
+\section{Aim and scope}\label{s:aim}
+
+The original aim of the \emph{TensorOS} project was to generalize
+the scalar reconstruction theorems formalized in
+\emph{OSReconstruction}~\cite{oslean} to tensor fields.
+The scalar project treats one field in every positive spatial
+dimension. We fix three spatial dimensions and allow mixed words of
+Hermitian bosonic fields of arbitrary tensor ranks.
+
+A word may contain two scalar insertions, a vector and a rank-two
+field, for example. Reflection acts on every time index. Covariance
+couples different polarizations, and positivity couples different
+words, including words of unequal length. Reconstructing a separate
+scalar theory for each component would lose these constraints.
+
+There is a further difficulty even for one scalar field. At fixed
+order, continuity of a Green function involves finitely many Schwartz
+seminorms. Yet a reflection argument for its analytic continuation
+can visit functions of much higher order. What information at these
+higher orders controls the boundary? Conversely, how much of the
+Euclidean hierarchy must one test to certify such control?
+
+\subsection{Main results}
+
+The starting point consists of Euclidean distributions on the flat
+test spaces of Section~\ref{s:axioms}. We assume normalization,
+Euclidean covariance, reflection positivity, symmetry and, where
+specified, clustering. Four results organize the paper.
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \emph{Quantitative reconstruction.}
+The factorial estimate of OS~II~\cite[(4.1)]{os2}, uniform on each
+finite set of species, gives a unique Wightman hierarchy. Differential
+order remains linear in the length $n$ of a word. The output constant
+has at most quadratic-exponential growth $\exp(O(n^2))$.
+See Theorem~\ref{thm:quant}.
+\item \emph{A characterization of the input estimate.}
+With clustering omitted, it suffices to bound the norms of certain
+positive-time packets. One can restrict the additional inequalities
+to finite lists of even-order readings at each resolution. The integer
+calculation is stable under bounded additive errors in the entries.
+See Theorems~\ref{thm:levels} and~\ref{thm:uniform}.
+\item \emph{An exact correspondence.}
+A per-word continuity estimate on a Laplace restriction space
+characterizes existence with the stated axioms. Every Wightman
+hierarchy has a unique partner on the flat test spaces. We identify
+the two Hilbert spaces and the physical translations.
+See Theorems~\ref{thm:reverse}, \ref{thm:range} and~\ref{thm:unitary}.
+\item \emph{Comparison on overlapping hypotheses.}
+We pass from compact tests and real multiplets to Cartesian tensor
+data, characterize the information retained by a symmetrized
+reflection form, and identify two reconstructions on all common
+channels. Clustered examples separate the hypotheses even under
+order-dependent changes of physical observables of at most
+exponential cost. See Theorems~\ref{thm:sharp}, \ref{thm:canonical},
+\ref{thm:compare}, \ref{thm:square} and Corollary~\ref{cor:cost}.
+\end{enumerate}
+
+The second result concerns the hypothesis in the first. We do not
+infer the factorial estimate for an arbitrary member of the exact
+range. This distinction matters, for instance, when a Wightman
+model is used to furnish Euclidean data by the reverse construction.
+
+\subsection{Relation to previous work}
+
+The reconstruction of a field theory from vacuum distributions is
+classical~\cite{wightman,sw,borchers}. Osterwalder and Schrader
+already discussed nonzero spin in Part~I, Section~6~\cite{os1}.
+Glaser~\cite{glaser} analyzed the obstruction in the forward proof
+and studied continuation of positive analytic kernels. Part~II of
+Osterwalder and Schrader~\cite[p.~283, remark 5]{os2} explicitly
+anticipates collections of fields of arbitrary spin. It supplies the
+corrected growth hypothesis, a pointwise estimate and the quantitative
+conclusion. Kravchuk, Qiao and Rychkov~\cite[Section~9.2]{kqr}
+explain the need to track the order in this argument.
+
+Our contribution is a proof for specified mixed tensor representations,
+with explicit control of the test spaces and quantitative losses, and the
+growth criterion just described. The argument uses localization of
+oscillatory packets, rational interpolation at real gaps and reflection
+at a median gap. In the passage to Minkowski space we first continue
+an infinitesimal rotation identity in a scale variable. We use the
+resulting boost equation to locate the spectrum before using finite
+complex rotations to identify the full tensor law.
+
+Several parts of the criterion have close precedents. Lemma~5.2 of
+OS~I separates sites by projecting on a direction. OS~II gives the
+forward real estimate in (4.5). Benfatto, Falco and Mastropietro
+\cite[Appendix~A.1]{bfm} combine flatness and decay to check OS~II
+for a model in two dimensions. Adamo, Moriwaki and Tanimoto
+\cite[Section~3.2]{amt} control growth for a class of full vertex
+operator algebras using a quantitative separating direction and
+localization on compact sets. Zinoviev~\cite[Section~4]{zinoviev}
+uses a weak spectral condition at even orders in an equivalence theorem.
+Here ordinary reflected squares at real points characterize an
+arity-uniform test inequality. We give the projection cost, the
+converse estimate and the reduction to bounded integer tables explicitly.
+We make no assertion of priority for any of these ingredients.
+
+\subsection{Formal dependencies}
+
+The scalar formalization~\cite{oslean} gave us both a specification
+and a way to test the generalization. We follow the broad sequence
+of OS~II and the scalar proof, passing from reflected states to
+analytic kernels and then to tempered boundary values. The tensor
+proof constructs its own continuation by the argument above and
+imports neither scalar reconstruction theorem. In Section~\ref{s:scope}
+we set the rank to zero and check the resulting statements against
+the original Lean types. These checks reuse the scalar definitions
+and conversion maps.
+
+Our principal proof dependency is \emph{TensorWightman}~\cite{tw}. We use its
+distributional axioms, Fourier and tube theory, results on reflected
+states, and reconstruction of operators on a common domain.
+
+Boston's earlier Lean development \emph{Aperanton}~\cite{multi}
+constructs holomorphic kernels and local, covariant, positive
+boundary distributions for multichannel Euclidean data in four
+dimensions, including stress components. It constructs a GNS
+representation and an isometry into the OS space. Our detailed comparison
+followed the initial tensor proof. The analytic construction
+here uses none of those results. Separate Lean files in
+Sections~\ref{s:multi}--\ref{s:agreement} use both libraries to
+prove that the outputs agree. The distinction between an isometry
+and a unitary with the given action on states requires a range
+argument. The distinction between two growth hypotheses is already
+visible in the scalar example of Theorem~\ref{thm:sharp}.
+
+The sections below give the mathematical arguments, grouping some
+analytic estimates and library results into lemmas. The links marked
+\textsf{Lean} point to the corresponding declarations in the included
+sources. The proof files give details of the estimates and all
+continuity and domain arguments in the formal statements.

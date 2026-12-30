@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and specify the TensorOS version or revision used."
+type: software
+title: "TensorOS"
+version: "0.1.0"
+license: Apache-2.0
+authors:
+  - family-names: Rubtsov
+    given-names: Grigory I.
+    affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+    orcid: "https://orcid.org/0000-0002-6106-2673"
+abstract: >-
+  Lean 4 formalization of Osterwalder–Schrader reconstruction for Hermitian
+  bosonic tensor fields in four dimensions. The proofs relate Euclidean
+  Schwinger functions to Wightman distributions, characterize factorial
+  growth by reflected packet measurements, and compare reconstructions on
+  common multichannel data.
+keywords:
+  - mathematical physics
+  - axiomatic quantum field theory
+  - Osterwalder-Schrader reconstruction
+  - Schwinger functions
+  - Wightman distributions
+  - tensor fields
+  - reflection positivity
+  - Lean 4
+preferred-citation:
+  type: article
+  status: preprint
+  license: CC-BY-4.0
+  title: "Tensor Osterwalder–Schrader reconstruction and a criterion for factorial growth"
+  authors:
+    - family-names: Rubtsov
+      given-names: Grigory I.
+      affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+      orcid: "https://orcid.org/0000-0002-6106-2673"
+  year: 2026
+  notes: "Preprint of 30 December 2026."

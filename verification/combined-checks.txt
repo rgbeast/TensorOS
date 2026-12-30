@@ -1,0 +1,22 @@
+Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+TensorWightman 29dc10e95a256338594ace80c7468d945cf5fea1
+TensorWightman input SHA-256 f9fcca8017e281a1e3ee48c833ca2ac0f7c2b67e5804625feb32d9d8b16b8d57
+TensorOS input SHA-256 b0a08cf57627da7939fa397d57fda0815c60e940b46e48dab7620550967aae21
+Scalar interfaces production, upstream files 54, upstream warnings 174
+OSReconstruction cf0904e34a7c146a9f312f601e3707dca4a87697
+Dependency manifest SHA-256 062e11f15082e58cb81364f65c70b2027ce8d4521450fa41b4cac2fb133f79fd
+Supplement SHA-256 58a0de4c9a481d26feb57c2d17c8004565ff5046c96a013eee6b97902a119f1d
+Lean 4.35 Core.lean SHA-256 23897e2566d23fcdd197d21332170e1edbeebc5acc98eff8e637134d44dab987
+pc141-tensor 0f2fcd39f77b20be953110fc6179cd248b6613f0
+pc141-tensor input SHA-256 9267290a755a0e881bf45f675a45f07654ca99eeb935994dfcf4768a46ebafd6
+Application input SHA-256 b7cd46dfe10ff8e92250b1fdf7468fa50f41d9af8bccc11348a75e3764f434d6
+Named axiom reports 659, no local warnings
+Axiom reports SHA-256 a4741ffb4b19e9867f98641566490aa362b87b4ffe9fef49d07e04c60f2be82c
+Client modules 453, safe declarations 6356, theorem declarations 4530
+No client axioms, unsafe or partial declarations
+Additional external dependencies selected for replay 12727
+All direct dependencies present in the base or the replay set
+Checking transitive dependencies
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+TensorOS kernel replay passed

@@ -1,0 +1,103 @@
+\section{Positivity, clustering and uniqueness}\label{s:positive}
+
+The remaining passage from Euclidean to physical positivity involves
+joint test functions. A finite positive matrix of point evaluations
+does not by itself test arbitrary Wightman packets. We state precisely
+which results of TensorWightman~\cite{tw} we use in completing this step.
+
+\subsection{From the reflected kernel to physical packets}
+
+Take a finite collection of positive ordered points, with their words
+of any lengths. In view of \eqref{eq:point} and the ordered pairing,
+the physical kernel on the reflected join has Gram matrix
+\begin{equation}\label{eq:phases}
+ \ip{v_i(x)}{v_j(y)}=
+    \bar p_i p_j\,
+    F_{i^\vee j}\big(D(\theta x^\vee,y)\big).
+\end{equation}
+Multiplication by the individual phases is a unitary diagonal
+change of coordinates on every finite list. Thus the unphased matrix
+is positive, also on any prescribed open windows of positive times
+and positions.
+
+Use the reflected positivity theorem in~\cite{tw} with translation
+invariance and the spectral constraints already established.
+Its mechanism is worth spelling out. A spectral packet evaluated at
+a Wick point is represented on the momentum cone by a damped
+exponential with a smooth Schwartz representative. At a fixed degree
+the span of these tests on a window, together with tests vanishing
+in a neighborhood of the relevant momentum set, is dense. Otherwise
+a separating functional with that spectral support would vanish
+at every sample point. Holomorphic uniqueness from the Wick slice
+and uniqueness of the weak boundary annihilate it. The joined form
+vanishes on the added tests on either side by conservation and
+the suffix constraints. Continuity of the two-block distribution
+then extends positivity to arbitrary joint packets. This uses all
+cross terms of \eqref{eq:phases}, including those between distinct
+species lists. Taking only the diagonal tests of
+Theorem~\ref{thm:levels} in place of E2 would omit this step.
+\formal{\lean{PointStates}{E2.positive}, \lean{Reduction}{Input.analytic}.}
+
+\subsection{Clustering}
+
+In the Euclidean packet completion a common spatial translation
+acts unitarily by E1. Denote the action by $U_E(\mathbf a)$. The
+reflected product of two positive-time packets remains admissible
+under all such translations. By E4 and Hermitian symmetry with
+the vacuum,
+\[
+ \ip{[a]}{U_E(\mathbf a)[b]}\ \longrightarrow\
+             \ip{[a]}{\Om}\ip{\Om}{[b]}
+           \qquad(|\mathbf a|_2\to\infty).
+\]
+This passes to point states by norm approximation uniformly in
+$\mathbf a$. In fact replacing vectors $u,v$ by $u',v'$ in a unitary
+matrix element costs at most
+$\norm{u-u'}\norm{v}+\norm{u'}\norm{v-v'}$.
+The phases of \eqref{eq:phases} cancel on both sides. In particular
+we obtain the spatial test in~\cite{tw} for fixed words and window
+points translated along the integer multiples of a spatial axis.
+
+For clarity, the result used here transfers this test to the full
+Wightman cluster axiom. Density and unitarity first give the relevant
+diagonal limits for physical packets. Locality and the spectrum condition give the weak spacelike
+limit as the projection onto translation-fixed vectors. To see why
+these extra ingredients matter, smear the translated matrix element
+of two compact words in an additional displacement, with frequency
+cutoff strictly inside the positive-energy half-space. At large
+spacelike separation the words commute at each fixed additional
+displacement. The exchanged coefficient has the opposite spectrum,
+so the smeared limit vanishes by dominated convergence. Approximate
+the indicator of the punctured spectral cone by bounded cutoffs
+of this kind. The error in a matrix element is bounded uniformly
+by the spectral $L^2$ error times the norm of the other vector.
+Only the zero-momentum projection remains. Its diagonal on the generating
+packet vectors now equals that of the vacuum projection. The latter
+has range contained in the former, so their difference is a positive
+projection annihilating a total family. The projections agree.
+This gives factorization for arbitrary joint Schwartz blocks in
+each spacelike direction, in their original order.
+\formal{\lean{Cluster}{E4.packets}, \lean{Cluster}{E4.points_along},
+\lean{Reduction}{E4.spatial}, \lean{Reconstruction}{Euclidean.reconstruct}.}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:quant}]
+Sections~\ref{s:local}, \ref{s:newton} and~\ref{s:boundary} give the
+ordered pairing with tempered distributions, spectral support and
+the bound \eqref{eq:out}. Normalization follows by testing the empty
+configuration. Proposition~\ref{prop:orbit} and the spacelike face
+argument give covariance and locality. The preceding two arguments
+give positivity and clustering. The charts of Section~\ref{s:cov}
+supply the full pairing. Finally two ordered representatives of
+the same input agree at all strictly ordered Wick points by compact
+testing. Uniqueness on the tube and uniqueness of the weak limit
+give equality of the two boundary distributions, without imposing
+\eqref{eq:out} on the competitor.
+\end{proof}
+\formal{\lean{EuclideanTests}{Matches.unique}, \lean{FullPairing}{Boundary.full},
+\lean{FullPairing}{FullBoundary.unique}.}
+
+The preceding proof only uses the factorial estimate to obtain
+a tempered spectral representative. In particular the weaker
+per-word condition \eqref{eq:polynomial} suffices for the qualitative
+Wightman conclusion. Section~\ref{s:range} gives a condition on
+Euclidean test functions with the same effect.

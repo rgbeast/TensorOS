@@ -1,0 +1,188 @@
+\section{States, translations and a spectral application}\label{s:hilbert}
+
+\subsection{Two Hilbert spaces}
+
+The Euclidean Hilbert space $\CalH_{\rm E}$ was defined by completing
+the reflected form. Denote a packet class by $[a]$ and the point
+states of \eqref{eq:clockgram} at real times by $v_{i,x}$.
+Let $\CalH_{\rm W}$ be the cyclic Wightman space reconstructed
+from the paired hierarchy as in~\cite{tw}. Write $H$ for its
+nonnegative Hamiltonian, $T$ for spatial translations and $\Om$
+for the vacuum. The corresponding physical point vectors $w_{i,x}$
+are the reflected vectors with positive Euclidean time evolution,
+including the factor $p_i$. They can be defined by the analytic
+Gram construction of~\cite{tw}, without pointwise products of
+unbounded field operators.
+
+\begin{theorem}[Packet unitary]\label{thm:unitary}
+There is a unique unitary $U:\CalH_{\rm E}\to\CalH_{\rm W}$ carrying
+every $v_{i,x}$ to $w_{i,x}$. It takes the empty state to $\Om$.
+For the packet $a_s$ translated forward by $s\ge0$ and the spatial
+action $T_{\rm E}$,
+\[
+ U[a_s]=\ee^{-sH}U[a],\qquad
+ U T_{\rm E}(\vy)=T(\vy)U.
+\]
+\end{theorem}
+\begin{proof}
+The point Gram matrices agree by the ordered identity and
+$\epsilon_i p_{i^\vee j}=\bar p_i p_j$. The physical family is total
+already on the rational configurations of~\cite{tw}. On the Euclidean
+side a compactly supported positive packet satisfies
+\[
+          [(i,f)]=\int v_{i,x}\,f(x)\,\diff x .
+\]
+The integral is strong by continuity on the compact support.
+Equality follows by testing against packet classes, first using
+concentration of the point approximants. General packet classes
+are limits of compact ones by Schwartz cutoffs preserving the
+support condition and continuity of the reflected form. This proves
+totality, giving the asserted unitary and its uniqueness. The empty
+state is one of the point states. Transfer the forward shift across
+the reflection plane in a pairing with a point state. The physical
+point vectors transform by the heat semigroup, giving the first
+identity by totality. The spatial identity follows on the same total
+family and extends by continuity.
+\end{proof}
+\formal{\lean{PacketContinuity}{E2.state_total}, \lean{OSUnitary}{comparison},
+\lean{PhysicalMotions}{packet_vacuum}, \lean{PhysicalPackets}{packet_heat},
+\lean{PhysicalPackets}{spatial_intertwines}.}
+
+The identification of motions is distinct from the uniqueness of
+the field system. The latter uses the common invariant polynomial
+domain of the cyclic reconstruction, with a vacuum-preserving
+intertwiner for any matching cyclic realization.
+\formal{\lean{LaplaceEquivalence}{tensorEquiv_operators}.}
+
+\subsection{Time evolution before reconstruction}
+
+One can construct the full semigroup already for basic Euclidean
+data. On the span of packets the forward shift $L_s$ is contractive
+by the reflection estimate. Thus it descends through the null space
+and extends uniquely. Translation of Schwartz tests gives strong
+continuity first on packets and then on the completion. Reflection
+makes $L_s$ symmetric and $L_s=L_{s/2}^2$ makes it positive.
+These operators fix the vacuum and commute with the strongly
+continuous spatial action. In the presence of a Wightman partner,
+$U L_s=\ee^{-sH}U$ holds on all vectors.
+\formal{\lean{TimeEvolution}{time_extension}, \lean{TimeLaws}{heat_add},
+\lean{TimeLaws}{heat_positive}, \lean{TimeLaws}{heat_spatial},
+\lean{TimeContinuity}{heat_continuous}, \lean{TimeContinuity}{spatial_continuous},
+\lean{TimeIntertwining}{Physical.heat_intertwines}.}
+
+The same Cauchy argument as in Section~\ref{s:reverse} gives a
+strong limit $F$ as $s\to\infty$. It is a symmetric projection.
+For every $s>0$, $L_s v=v$ implies $L_{ks}v=v$ and hence $Fv=v$.
+Conversely $L_s F=F$ by translation of the limit. The range of $F$
+is therefore the fixed space at any one positive step.
+\formal{\lean{TimeLimits}{tends_fixed}, \lean{TimeLimits}{fixed_iff},
+\lean{TimeLimits}{fixed_symmetric}.}
+
+\subsection{Single-packet measurements at one time step}
+
+Fix $s>0$ and choose a countable dense collection of compact positive
+tests in the positive packet test space at every length. Call a packet
+using one of those tests selected. For $a=(i,f)$ put $m(a)=S_i(f)$.
+Set
+\begin{align}
+ C_t(a,b)&=H(a,b_t)-\conj{m(a)}m(b),\qquad t\ge0,\\
+ q_s&=\sup\left(\{0\}\cup
+  \left\{\frac{\re C_s(a,a)}{\re C_0(a,a)}: a\text{ selected}\right\}\right),
+      \qquad m_s=-s^{-1}\log q_s. \label{eq:threshold}
+\end{align}
+Here $H(a,b_t)$ denotes the form \eqref{eq:gram}. A zero denominator
+contributes zero, and $q_s=0$ means $m_s=+\infty$.
+
+\begin{proposition}\label{prop:energy}
+For basic data $0\le q_s\le1$ and $m_s$ is independent of $s$.
+On the reconstruction range, for every $\mu\ge0$ and in every
+representing model,
+\begin{equation}\label{eq:energy}
+        \mu\le m_s\quad\Longleftrightarrow\quad
+                     \mathbf 1_{(0,\mu)}(H)=0 .
+\end{equation}
+In particular the upper endpoint is allowed in the spectrum.
+\end{proposition}
+
+\begin{proof}
+The real diagonal is a squared norm after half a shift of the
+vacuum-subtracted packet. It decreases under forward shifts by the
+reflected contraction argument. If $d=\exp(-s\mu)$, the inequality
+$q_s\le d$ extends by continuity to every single packet. To pass to
+linear combinations of packets with different labels and lengths,
+iterate the inequality on shifted packets. For a finite combination
+of centered classes let $b_k$ denote the squared norm after the shift
+$ks/2$, divided by $d^k$. The triangle inequality bounds $b_k$
+uniformly by the individual estimates. Reflection gives
+$b_k^2\le b_{k-1}b_{k+1}$ by Cauchy--Schwarz. A strict increase
+would force at least geometric growth by iterating this inequality,
+including the zero case by direct inspection. Hence $b_1\le b_0$.
+This proves the full matrix estimate. The proof also works with a
+polynomial majorant.
+
+For $t>0$ compare $kt$ with $\lfloor kt/s\rfloor s$. Monotonicity and
+iteration give the same estimate at step $t$ with a multiplicative
+loss at most $\exp(s\mu)$ independent of $k$. The preceding argument
+absorbs that loss. Interchange $s$ and $t$ and vary $\mu$. This proves
+independence, including the infinite case. On the reconstruction
+range Theorem~\ref{thm:unitary} identifies the matrix estimate with a
+bound $\ee^{-s\mu}$ for the heat semigroup on the vacuum complement.
+The spectral theorem and the vacuum property give \eqref{eq:energy}.
+\end{proof}
+\formal{\lean{GridGap}{gridGap_iff}, \lean{MatrixRecovery}{DiagonalBound.matrix},
+\lean{GapRatio}{bounds}, \lean{ChangeStep}{independent},
+\lean{EnergyThreshold}{in_model}.}
+
+One can even replace E4. Under the basic assumptions it is equivalent
+to $\inf_{k\ge0}\re C_{ks}(a,a)=0$ for every selected $a$, with
+$k$ integral. In one direction rotate into a sector where spatial
+and temporal separations both escape, using the bounds of
+Section~\ref{s:reverse}. In the other, positive point states have
+strong limits under large forward shifts by the reflected semigroup
+argument. Move part of the shift onto a selected packet in an inner
+product. The infimum condition makes its centered norm arbitrarily
+small. Totality then identifies the limits as vacuum multiples.
+Spatial unitarity and the sector argument give E4. In particular,
+for $\mu>0$ the single-step estimate already implies E4. Together
+with the basic assumptions and the test of Corollary~\ref{cor:coherent}
+it characterizes existence of a paired Wightman theory with
+$\mathbf 1_{(0,\mu)}(H)=0$.
+\formal{\lean{ClusterCriterion}{timeSmall_iff}, \lean{GappedReconstruction}{gap_correspondence}.}
+
+Equivalently E4 says that $F$ is the projection on the vacuum line.
+For both the infimum test and the one-step bound one may use all
+positive ordered point vectors instead of the selected packets.
+One may also use real product tests on successively separated
+positive time slabs, called chains in Section~\ref{s:cores}. Each
+family is total and remains in the family after a forward shift.
+Totality suffices to test $F$ on the two families. Stability under
+shifts permits the log-convexity argument for the norm bound.
+\formal{\lean{FixedProjection}{fixed_cluster}, \lean{FixedProjection}{one_time},
+\lean{TimeNorm}{total_step_iff}, \lean{SlabSpectrum}{small_iff},
+\lean{SlabSpectrum}{grid_iff}, \lean{PointSpectrum}{small_iff},
+\lean{PointSpectrum}{energy_iff}.}
+
+\subsection{A conditional application to spin two}
+
+An optional application combines these results with the stress
+tensor theorem in~\cite{pc141}. Choose a rank-two species. Require the
+recovered Wightman distributions to satisfy its low-order symmetry,
+conservation and local charge identities, including the action of
+the normalized local generators of time translations on the
+generating fields. If the timelike spin-two measure has no support
+in $(0,\delta)$ in the mass variable, $\delta>0$, the conditional
+transfer gives
+\[
+               m_s\ge \delta/2,\qquad q_s\le\ee^{-s\delta/2}
+               \qquad (s>0).
+\]
+For the massive free scalar of mass $m>0$ with its stress tensor,
+reverse reconstruction gives an example with spin-two mass set
+$[2m,\infty)$ and $q_s=\ee^{-sm}$. Thus the coefficient $1/2$ in
+this Euclidean statement is sharp. The example uses the exact range
+theorem and does not require an estimate uniform in the word length.
+These implications leave open construction of a Yang--Mills
+hierarchy, verification of the stress identities for it and proof of
+a positive cut.
+\formal{\lean{PC141OS}{spin_iff}, \lean{PC141OS}{variational_bound},
+\lean{PC141OS}{free_saturation}, \lean{PC141OS}{optimal}.}

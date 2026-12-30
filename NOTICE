@@ -1,0 +1,49 @@
+TensorOS
+Copyright 2026 Grigory I. Rubtsov
+
+This project includes adaptations of TensorWightman v1.0.0.
+Grigory I. Rubtsov, Tensor Wightman reconstruction and determination
+from reflected data in Lean, TensorWightman, 2026.
+https://github.com/rgbeast/TensorWightman/tree/29dc10e95a256338594ace80c7468d945cf5fea1
+License including the corresponding release files
+https://github.com/rgbeast/TensorWightman/blob/e2e0a43abef7ae0bc35c6ad44be81e7a32d3dfe8/LICENSE
+
+The Apache-2.0 adaptations include the following source relationships.
+The corresponding files also describe the changes to the arguments.
+
+  ForwardSpectrum          BoostCone, ClockBounds
+  BoundaryPowers           BoundaryRate
+  InteriorPairing          ParallelTime
+  ForwardRates             RayCalculus
+  RayEstimates, RayBoundary
+                           RayLimits
+  TiltStrip, SpectralHalfspace
+                           RayCarrier
+  Boosts                   TaylorControl, SeveralVariables
+  ComplexBalls             VectorLimits
+  GramLimits               PhysicalStates
+  comparison/Replay.lean   verification/Replay.lean
+
+The optional scalar comparison uses OSReconstruction at
+https://github.com/xiyin137/OSreconstruction/tree/cf0904e34a7c146a9f312f601e3707dca4a87697
+The Lean compatibility patch in comparison/lean435.patch is derived
+from OSReconstruction/Wightman/Reconstruction/Core.lean.
+Copyright (c) 2025 ModularPhysics Contributors. All rights reserved.
+Released under Apache 2.0 license.
+Authors: ModularPhysics Contributors
+The patch updates three proof steps for the stable Lean 4.35.0 toolchain.
+
+The optional comparison with Aperanton uses selected Lean sources from
+Edwin Boston III, Clay-Complete-Yang-Mills-III, revision
+https://github.com/edwinboston1-svg/Clay-Complete-Yang-Mills-III/tree/ecfd02bb316d5c9abec0ad3da2c6ea2a5952bf52b9373dbe080f7411e0563957
+Copyright (c) 2026 Edwin Boston. All rights reserved.
+Released under Apache 2.0 license as described in the upstream LICENSE.
+The proof sources are obtained separately for the audit. The checker
+extracts line ranges, supplies restricted imports and namespace openings,
+and restores an original private simplification lemma in two headers.
+See audit/aperanton/README.md for the scope and transformations.
+
+See LICENSE for the scope of the licenses on TensorOS. The full license
+texts are in LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt.
+Third-party materials and dependencies retain their respective licenses
+and notices.

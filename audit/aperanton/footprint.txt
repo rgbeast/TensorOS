@@ -1,0 +1,47 @@
+Revision ecfd02bb316d5c9abec0ad3da2c6ea2a5952bf52b9373dbe080f7411e0563957
+Lean eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Root, external modules, external declarations, modules absent from early ZIP
+Composition, 91, 3332, 12
+AperantonAudit.ordered, 81, 2310, 12
+AperantonAudit.boundary, 83, 2476, 12
+AperantonAudit.covariance, 86, 2654, 12
+AperantonAudit.locality, 88, 2792, 12
+AperantonAudit.positive, 85, 2764, 12
+AperantonAudit.realization, 89, 3226, 12
+Aperanton.MultiChannelOSReconstruction4D.global_so13_tensor_tube_covariance, 8, 237, 0
+Aperanton.MultiChannelOSReconstruction4D.boundaryDist_tensor_lorentz_of_tube, 7, 171, 0
+Aperanton.MultiChannelOSReconstruction4D.mcGNSPoincare_laws, 4, 187, 0
+Aperanton.MultiChannelContinuumDischarges4D.boundedIm_tensor_lorentz_of_tube, 10, 202, 2
+Aperanton.MultiChannelWightmanAndEMT4D.boundaryDistOfTubeMixed_zero_and_shift, 10, 150, 2
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mc_cone_all, 51, 1428, 3
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mc_coneDecay, 55, 1452, 5
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcWordSys_tubeHyp, 27, 596, 4
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcTubeKernel_bridge_and_integrable, 46, 1209, 9
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel, 81, 2282, 12
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel_differentiableOn, 81, 2305, 12
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel_hasBoundedImTubePolyBound, 82, 2349, 12
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel_bridge, 81, 2311, 12
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemBoundaryDist_borchersPosDef, 85, 2764, 12
+Aperanton.MultiChannelGlaserBoostAndOPE4D.exists_mcSystemGNS_isometry_to_OSHilbertC, 86, 2986, 12
+Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_tube_wick_so4, 20, 297, 0
+Aperanton.MultiChannelGlaserBoostAndOPE4D.pseudo_stress_curv_wick_so4, 21, 324, 0
+Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_tube_lorentz_cov, 21, 446, 0
+Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_boundary_lorentz_cov, 27, 585, 2
+Aperanton.MultiChannelGlaserBoostAndOPE4D.boundaryDist_all_slots_basis_eq, 24, 456, 2
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mcLorentzAlg_laws, 27, 728, 2
+Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_locality_all, 29, 708, 2
+Aperanton.MultiChannelGlaserBoostAndOPE4D.mc_boundaryDist_locality, 29, 735, 2
+Safe declarations 4576, theorem declarations 3531
+Unsafe or partial declarations outside the proof closure 8
+Module, declaration, unsafe flag, partial flag
+Aperanton.MellinDoubling Aperanton.MellinGap.WordSystem.doubled._unsafe_rec false true
+Aperanton.MellinDoubling Aperanton.MellinGap.WordSystem.wg._unsafe_rec false true
+Aperanton.OSRealTimeReconstruction Aperanton.OSRealTime.chain._unsafe_rec false true
+Aperanton.MellinTranslations Aperanton.MellinGap.trl._unsafe_rec false true
+Aperanton.OffDiagTimeGapWall4D Aperanton.OffDiagTimeGap.wordChain._unsafe_rec false true
+Aperanton.OffDiagWordProduct4D Aperanton.OffDiagTimeGap.wpos._unsafe_rec false true
+Aperanton.MultiChannelGlaserBoostAndOPE4D _private.Aperanton.MultiChannelGlaserBoostAndOPE4D.0.Aperanton.MultiChannelGlaserBoostAndOPE4D.mcQuadBoundRec._unsafe_rec false true
+Aperanton.MultiChannelGlaserBoostAndOPE4D Aperanton.MultiChannelGlaserBoostAndOPE4D.mcPreList._unsafe_rec false true
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+Replayed every safe declaration in the selection and client (4576)

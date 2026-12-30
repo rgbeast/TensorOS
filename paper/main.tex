@@ -1,0 +1,143 @@
+% Run paper/build.sh from a source checkout.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=25.5mm,right=25.5mm,top=25.5mm,bottom=24.5mm,
+ headheight=16pt,headsep=7.1mm,footskip=12.5mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{Lato}
+\setmonofont[Scale=.80]{DejaVu Sans Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{xcolor,booktabs,longtable,tabularx,fancyhdr,enumitem,needspace,titlesec}
+\usepackage{tikz,etoolbox}
+\definecolor{textblue}{HTML}{16364E}
+\definecolor{linkgreen}{HTML}{00675F}
+\definecolor{muted}{HTML}{425D70}
+\definecolor{linegray}{HTML}{9DB8BE}
+\usepackage[unicode,pagebackref,colorlinks,linkcolor=linkgreen,urlcolor=linkgreen,
+ citecolor=linkgreen,pdfdisplaydoctitle]{hyperref}
+\hypersetup{
+ pdftitle={Tensor Osterwalder–Schrader reconstruction and a criterion for factorial growth},
+ pdfauthor={Grigory I. Rubtsov},
+ pdfsubject={Euclidean and Wightman distributions of mixed bosonic tensor fields in four dimensions},
+ pdfkeywords={reflection positivity, analytic continuation, quantum field theory, Euclidean Green functions, Lean 4}}
+\usepackage{bookmark}
+\renewcommand*{\backrefalt}[4]{%
+  \ifcase #1\relax
+  \or {\sffamily\small\color{muted}Cited on p.~#2.}%
+  \else {\sffamily\small\color{muted}Cited on pp.~#2.}%
+  \fi}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{linkgreen}Tensor Osterwalder--Schrader reconstruction}
+\fancyhead[R]{\sffamily\small\color{muted}Grigory I. Rubtsov}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}TensorOS\hspace{1.1em}\textperiodcentered
+ \hspace{1.1em}\hyperlink{roadmap}{Guide}\hspace{1.1em}\textperiodcentered
+ \hspace{1.1em}\hyperlink{sources}{Lean index}\hspace{1.1em}\textperiodcentered
+ \hspace{1.1em}\hyperlink{references}{References}}
+\fancyfoot[R]{\sffamily\bfseries\small\color{linkgreen}\thepage}
+\renewcommand{\headrule}{\color{linegray}\hrule height .45pt}
+\renewcommand{\footrule}{\color{linegray}\hrule height .45pt\vspace{2.4mm}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\sffamily\bfseries\Large\color{textblue}}{\color{linkgreen}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{textblue}}{\color{linkgreen}\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.7ex plus .5ex minus .4ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .5ex minus .3ex}{.8ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2.6em}
+\setlist{leftmargin=*,topsep=.45ex,itemsep=.4ex,parsep=.25ex}
+\setlength{\abovedisplayskip}{6pt plus 1.5pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1.5pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.026}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{result}{6pt}{5pt}{\normalfont}{}{\bfseries\color{textblue}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mi}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\Test}{\mathcal D}
+\newcommand{\CalH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\Eu}{\mathcal X}
+\newcommand{\Dist}{\mathcal X^{\ne}}
+\newcommand{\Cone}{\overline{V}_+}
+\newcommand{\tub}{\mathcal T}
+\newcommand{\act}{\mathsf R}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\Tr}{\mathcal L}
+\newcommand{\ot}{\otimes}
+\newcommand{\vp}{\mathbf p}
+\newcommand{\vx}{\mathbf x}
+\newcommand{\vy}{\mathbf y}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sabs}[1]{\left|#1\right|}
+\newcommand{\snorm}[1]{\left\|#1\right\|}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\nzero}{N_0}
+\newcommand{\word}{\boldsymbol\alpha}
+\newcommand{\other}{\boldsymbol\beta}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{textblue}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\input{targets.tex}
+\newcommand{\lean}[2]{\begingroup
+ \edef\srcid{\csname loc:#1:#2\endcsname}%
+ \ifcsname seen:\srcid\endcsname\else
+ \expandafter\gdef\csname seen:\srcid\endcsname{1}%
+ \hypertarget{use\srcid}{\strut}\label{use\srcid}\fi
+ \hyperlink{src\srcid}{\code{#2}}\endgroup}
+\newcommand{\formal}[1]{\par\nobreak\begingroup\raggedright\small\interlinepenalty=10000
+ \noindent{\sffamily\bfseries\color{muted}Lean}\enspace #1\par\endgroup\smallskip}
+\newcommand{\entry}[4]{\hypertarget{src#1}{\strut}\code{#2}&\code{#3}&
+ #4&\hyperlink{use#1}{\pageref*{use#1}}\\}
+\begin{document}
+\input{opening}
+\input{axioms}
+\input{levels}
+\input{localization}
+\input{factorial}
+\input{interpolation}
+\input{boundary}
+\input{covariance}
+\input{positivity}
+\input{reverse}
+\input{range}
+\input{hilbert}
+\input{cores}
+\input{multiplets}
+\input{gaussian}
+\input{multichannel}
+\input{agreement}
+\input{scope}
+\input{bibliography}
+\input{index}
+\end{document}

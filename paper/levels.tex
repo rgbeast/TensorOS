@@ -1,0 +1,212 @@
+\section{A finite list at each level}\label{s:levels}
+
+The right side of \eqref{eq:fac} makes reference to derivatives of
+every joint test, with an order increasing with $n$. We give an
+equivalent condition using one localized packet per grid point.
+There is no need to estimate derivatives of the chosen packets.
+
+\subsection{Measurements}
+
+For $n>0$ call $(x,d)$ admissible when
+\begin{equation}\label{eq:safe}
+ 0<d\le1,\qquad t_j\ge d,\qquad t_j+2d\le t_\ell\quad (j<\ell).
+\end{equation}
+The last condition builds a margin for the reflected test. Set
+\begin{equation}\label{eq:weight}
+ w(x,d)=n(1+\norm{x}+d^{-1}).
+\end{equation}
+For each $k\in\N$ and each admissible target choose a smooth
+$f_{x,d,k}$ supported in the closed sup ball of radius
+$\min(d/2,1/(k+1))$ about $x$, with
+$\int f_{x,d,k}=1=\int |f_{x,d,k}|$. A normalized bump with inner
+radius half the outer radius is one choice. Fix the family independently
+of the theory and the component labels.
+
+For each finite $T$ and level $k$ put $q=k+1$. Use every $1\le n\le q$,
+$i\in T^{[n]}$ and every admissible $(x,d)$ for which all $4n+1$
+coordinates lie in
+\[
+                 \{j/q:\ j\in\Z,\ -q^2\le j\le q^2\}.
+\]
+Let $h:\N\to\N$ tend to infinity, for instance $h(k)=k$.
+For $f=f_{x,d,k}$ record the row
+\begin{equation}\label{eq:row}
+ (n,u,v)=\left(n,\ \lceil w(x,d)\rceil,\
+  \min\left\{h(k),\left\lfloor \abs{S_{i^\vee i}(f^\sharp\ot f)}
+                \right\rfloor\right\}\right).
+\end{equation}
+Thus $0\le v\le h(k)$. The absolute value removes the sign in
+\eqref{eq:gram}. The table is finite, including all polarizations.
+These restrictions concern the extra inequalities only. Reflection
+positivity still applies to arbitrary finite sums of joint packets.
+\formal{\lean{FixedProbes}{ProbeFamily}, \lean{RationalMesh}{level_finite},
+\lean{FiniteLevels}{entries_finite}, \lean{FiniteLevels}{digit}.}
+
+\begin{theorem}[Integer criterion]\label{thm:levels}
+Suppose the data are basic. For each table let $a_k(T)$ be the least
+$a\in\N$ satisfying
+\begin{equation}\label{eq:score}
+                   v\le (a u^a)^{2n}\qquad\text{in every row}.
+\end{equation}
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The factorial estimate \eqref{eq:fac} holds.
+\item For every finite $T$, the sequence $a_k(T)$ is bounded.
+\item For every finite $T$, there is a constant $M_T$ such that
+$a_k(T)\le M_T$ at arbitrarily large $k$.
+\end{enumerate}
+Thus if \eqref{eq:fac} fails then $a_k(T)\to\infty$ for some fixed
+finite $T$. Changing every digit by at most an integer $D_T$ changes
+each $a_k(T)$ by at most $D_T$. Both growth and its failure can therefore
+be tested on data with such errors.
+\end{theorem}
+\formal{\lean{GrowthScores}{bounded_scores_iff}, \lean{GrowthScores}{growth_failure_iff},
+\lean{GrowthScores}{perturbed_scores_iff}, \lean{MeshCriterion}{tensor_os_levels}.}
+
+The error statement allows variation of the cap used to store perturbed
+digits. It assumes a uniform error bound on the resulting integers
+for each $T$. We never have to distinguish readings that differ by
+less than one in order to conclude growth. Deciding an exact floor for
+a general real number is a separate issue.
+
+\subsection{Reduction to real point norms}
+
+Sections~\ref{s:local} and~\ref{s:factorial} prove the two analytic
+facts used here. First there is a continuous ordered density $A_i$.
+Second, \eqref{eq:fac} is equivalent both to
+\begin{equation}\label{eq:diagonal}
+ \abs{A_{i^\vee i}(\theta x^\vee,x)}
+       \le (C w(x,d)^b)^{2n}
+\end{equation}
+and to
+\begin{equation}\label{eq:packet}
+ \abs{S_{i^\vee i}(f^\sharp\ot f)}
+       \le (C' w(x,d)^{b'})^{2n}\norm{f}_1^2
+\end{equation}
+for every smooth packet supported within $d/2$ of $x$.
+Here and below the constants are uniform in $n\ge1$, $i\in T^{[n]}$
+and the admissible target. The exponents $b,b'$ are natural numbers.
+
+\begin{proof}[Proof of Theorem~\ref{thm:levels} given these facts]
+From \eqref{eq:packet}, every normalized test used in
+\eqref{eq:row} passes with any natural $a\ge\max(C',b')$, since
+$u\ge w\ge1$. Thus (i) implies (ii), which implies (iii).
+
+Fix $T$, a word $i$ and an arbitrary real admissible $(x,d)$.
+Round each real coordinate $s$, including the separation, to
+$s_k=\lfloor qs\rfloor/q$. These rounded points eventually occur
+in our tables. Indeed $d_k>0$ eventually and the box grows without
+bound. For $t_j+2d\le t_\ell$ we have
+\[
+ \lfloor qt_j\rfloor+2\lfloor qd\rfloor\le\lfloor qt_\ell\rfloor .
+\]
+This also covers targets on the walls of \eqref{eq:safe}.
+The reflected squares have integral and $L^1$ norm one, with supports
+shrinking to $(\theta x^\vee,x)$. The exact moduli converge to the
+left side of \eqref{eq:diagonal}. No regularity of the choice of
+packets with respect to the center is used.
+
+A convergent sequence is bounded. On this sequence the cap $h(k)$
+is eventually inactive. At the arbitrarily large good levels from
+(iii), with $M=M_T$ and $w_k=w(x_k,d_k)$, the exact modulus is at most
+\[
+     \big(M (2w_k)^M\big)^{2n}+1
+       \ \le\ \big((M 2^M+1)w_k^M\big)^{2n}.
+\]
+We used $\lceil w_k\rceil\le 2w_k$ before passing to the limit.
+This avoids an incorrect appeal to continuity of the ceiling. Now
+$w_k\to w(x,d)$. The constants are independent of the particular
+target and word, so we obtain \eqref{eq:diagonal}. We used no uniform
+rate of convergence over the growing tables.
+
+Finally, for integers $D\ge0$, $u\ge1$ and $n\ge1$,
+\[
+              (a u^a)^{2n}+D\le ((a+D)u^{a+D})^{2n}.
+\]
+Indeed the larger base dominates $a u^a+D$, and $D^{2n}\ge D$.
+Apply this twice, interchanging the tables, to obtain the perturbation
+estimate. The negation of (iii) yields the asserted divergence.
+\end{proof}
+\formal{\lean{RationalMesh}{snap_safe}, \lean{MeshLimits}{reading_limit},
+\lean{MeshCriterion}{CofinalLevels.reflected}, \lean{MeshScore}{score_stable}.}
+
+\subsection{What the finite computation does}
+
+There is always a passing parameter $a=h(k)$. The least parameter
+is zero on an empty table. The implementation tests a list of triples
+by natural-number arithmetic. With cutoff $m$ it returns the minimum
+of $m$ and the score, provided the list covers the table exactly as
+a set. Reordering and duplication have no effect. For example a row
+$(1,3,9)$ passes at $a=1$, whereas $(1,3,10)$ first passes at $a=2$.
+A list containing both rows gives $2$ with cutoff $12$.
+
+The calculation starts with supplied rows. There is no algorithm here
+for producing the readings of an arbitrary distribution. In particular,
+Theorem~\ref{thm:levels} neither replaces the limit over $k$ by a
+fixed cutoff nor identifies a hierarchy from its scores.
+\formal{\lean{MeshCompute}{scan}, \lean{MeshCompute}{covers_exists},
+\lean{MeshCompute}{Covers.scan_min}, \lean{MeshCompute}{Covers.scan_eq}.}
+
+\subsection{Why the limit over the levels cannot be removed}\label{s:finite}
+
+\begin{theorem}[Indistinguishable finite data]\label{thm:finite}
+Fix $N$. There are two normalized scalar hierarchies satisfying
+the basic axioms, with identical functionals at every order up to $N$
+on \emph{every} joint flat test. Both satisfy the wordwise Laplace
+criterion of Section~\ref{s:range}. Exactly one satisfies \eqref{eq:fac}.
+Consequently for any $K$ one can arrange agreement of every digit and
+score at all levels $k\le K$, simultaneously for all choices of the
+packets and caps.
+\end{theorem}
+
+\begin{proof}
+Given $m_0=1$, put
+\begin{equation}\label{eq:static}
+                 S_n(f)=m_n\int f .
+\end{equation}
+For a real sequence with positive semidefinite Hankel matrix
+$(m_{a+b})_{a,b\ge0}$ these are basic data. Indeed the reflection
+matrix on packets of lengths $a,b$ has entries
+$m_{a+b}\,\overline{\int f_a}\int f_b$. The Laplace estimate
+reduces to evaluation of the representative at momentum zero.
+The factorial bound is equivalent to
+\begin{equation}\label{eq:moment}
+            |m_{2n}|\le (C n^b)^{2n}\quad(n\ge1)
+\end{equation}
+for some $C,b$. Each normalized reflected reading is $|m_{2n}|$.
+For necessity take sites with times $1,3,\ldots,2n-1$ and vanishing
+spatial parts, at $d=1$. Then $w\le4n^2$. For sufficiency use $w\ge n$
+in the packet criterion. These steps use the equivalence proved below.
+
+Consider $v_n=\exp(n^2)$. Its Hankel matrix is positive, since
+\[
+ v_{a+b}=v_a v_b\sum_{j\ge0}\frac{2^j}{j!}\,a^j b^j .
+\]
+Truncated moment matching by positive atomic measures is classical,
+see for instance Bayer and Teichmann~\cite[Theorem~2]{bt}.
+For a direct finite-dimensional construction choose real $d_j$,
+$0\le j\le N$, by Vandermonde inversion so that
+$\sum_j d_j j^n=v_n$ for $0\le n\le N$. Put $z=1+\sum_j|d_j|$ and
+\[
+ m_n=z^{-1}\sum_j(d_j+|d_j|)j^n,\qquad
+ r_n=z^{-1}\left(v_n+\sum_j|d_j|j^n\right).
+\]
+Both Hankel matrices are positive, the zeroth entries are one
+and the required initial entries coincide. Now
+$0\le m_n\le(N+1)^n$, whereas $r_{2n}\ge\exp(4n^2)/z$ violates
+\eqref{eq:moment} for every $C,b$. Taking $N=2(K+1)$ proves the
+claim about levels.
+\end{proof}
+\formal{\lean{ConstantHierarchy}{basic}, \lean{ConstantHierarchy}{laplace},
+\lean{MomentGrowth}{power_iff}, \lean{MomentKernels}{fast_positive},
+\lean{MomentMatching}{match_prefix}, \lean{MomentSeparation}{finite_orders},
+\lean{MomentSeparation}{finite_levels}.}
+
+This obstruction has a precise limitation. In \eqref{eq:static},
+clustering forces $m_{a+b}=m_a m_b$ by testing two widely separated
+normalized packets. Thus E4 is equivalent to $m_n=m_1^n$ in this
+example. In particular the rapidly growing member fails E4. The
+theorem does not rule out additional finite tests on a smaller
+class of models.
+\formal{\lean{MomentCluster}{factor}, \lean{MomentCluster}{cluster_iff},
+\lean{MomentCluster}{cluster_growth}.}

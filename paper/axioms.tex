@@ -1,0 +1,226 @@
+\section{Fields, test spaces and the Wick pairing}\label{s:axioms}
+
+\subsection{Words and tests}
+
+Let $\mathcal A$ be a set of species and $r:\mathcal A\to\N$ the
+rank function, with $0\in\N$. A label consists of a species $a$ and a
+string of $r(a)$ indices in $\{0,1,2,3\}$. Write $i=(i_1,\ldots,i_n)$
+for a word of labels. The species at a site is held fixed when its
+indices are changed. If $j$ is such a change of polarization, set
+\[
+ R_{ji}(U)=\prod_{\ell=1}^n\prod_{\nu=1}^{r(a_\ell)}
+           U_{j_{\ell\nu},i_{\ell\nu}},
+ \qquad p_i=\mi^{\nzero(i)},\qquad \epsilon_i=(-1)^{\nzero(i)} ,
+\]
+where $\nzero(i)$ counts all zero indices. We use all tensor slots,
+without a symmetry or trace quotient. A scalar has no slots.
+Reversal $i^\vee$ reverses the sites and preserves the slots at each
+site. Concatenation is denoted by juxtaposition.
+
+Write $\Eu_n=(\R^4)^n$, with $x_\ell=(t_\ell,\vx_\ell)$, and use the
+sup norm in estimates unless stated otherwise. Let $\Delta_n$ be the
+union of the coincidence sets $x_\ell=x_j$ for $\ell\ne j$, and put
+$\Dist_n=\Eu_n\setminus\Delta_n$. Set
+\[
+ \Sch^0_n=\{ f\in\Sch(\Eu_n):\ \diff^m f(x)=0
+       \text{ for all }x\in\Delta_n,\ m\ge 0\}.
+\]
+Here $\diff^m$ is the real Fréchet derivative, including $\diff^0 f=f$.
+Use the subspace topology. For example a test at three sites must be
+flat also where just the first two coincide. Contact terms supported
+on any of these diagonals are invisible. At lengths zero and one
+there is no diagonal restriction.
+\formal{\lean{EuclideanTests}{Flat}, \lean{EuclideanTests}{ZeroTest},
+\lean{EuclideanTests}{Distributions}.}
+
+\subsection{Euclidean axioms}
+
+For each word, $S_i:\Sch^0_n\to\C$ is continuous and complex linear
+(E0). Normalize $S_\varnothing(f)=f(0)$ on the one-point configuration
+space. The remaining assumptions are as follows.
+
+\lead{E1. Euclidean covariance}
+Common translations leave $S_i$ invariant. For $U\in\SO(4)$ acting on
+all sites,
+\begin{equation}\label{eq:rotation}
+ S_i(f\circ U)=\sum_j R_{ji}(U) S_j(f).
+\end{equation}
+Thus a density satisfies $A_i(x)=\sum_j R_{ji}(U) A_j(Ux)$ wherever
+the densities are defined and continuous on both sides. For a mixed
+scalar-vector word, the quarter turn $(t,x)\mapsto(x,-t)$ sends an
+input time polarization to minus the first spatial polarization in
+this sum. The column convention matters.
+
+\lead{E2. Reflection positivity}
+Let $\theta(t,\vx)=(-t,\vx)$. A packet $a=(i,f)$ has closed support
+contained in $0<t_1<\cdots<t_n$. Its test may depend jointly on all
+sites. Write $f^\sharp(x)=\conj{f(\theta x^\vee)}$. For packets
+$a=(i,f)$, $b=(j,g)$ let
+\begin{equation}\label{eq:gram}
+ H(a,b)=\epsilon_i S_{i^\vee j}(f^\sharp\ot g).
+\end{equation}
+The product is flat by the support conditions. For every finite list
+$a_l$ and complex coefficients $c_l$, the number
+$\sum_{l,m}\bar c_l c_m H(a_l,a_m)$ belongs to $[0,\infty)$.
+The empty word, unequal lengths and different species are included.
+One time index contributes a minus sign, while a $00$ component
+contributes a plus sign. In particular
+$\epsilon_i p_{i^\vee j}=\bar p_i p_j$, as required for a Gram matrix.
+We use the inner product linear in its second argument.
+
+\lead{E3. Bosonic symmetry}
+If $\sigma$ permutes sites and $g(y)=f(y\circ\sigma^{-1})$, then
+$S_{i\circ\sigma}(g)=S_i(f)$.
+
+\lead{E4. Clustering}
+For fixed flat tests $f,g$ and words $i,j$, write
+$\tau_a g(y)=g(y-a)$, with the same translation at each site. Require
+\begin{equation}\label{eq:cluster}
+ S_{ij}(f\ot\tau_a g)-S_i(f)S_j(g)\longrightarrow0
+ \quad\text{as } a^0=0,\quad |\mathbf a|_2\longrightarrow\infty
+\end{equation}
+over translations for which the joint product is flat. More precisely,
+given $\eps>0$ a single radius must work for all such translations
+outside that radius. Cross coincidences make this qualification
+essential. Two everywhere nonzero one-site Gaussians never provide
+a flat product. Two compactly supported flat tests do so for all
+sufficiently large translations.
+
+We call the assumptions through E3 \emph{basic} and use
+\emph{Euclidean} when E4 is included. Under normalization, E1 and E3,
+E2 is equivalent to nonnegativity of the real part of the quadratic
+form together with the reflection reality identity
+\begin{equation}\label{eq:reality}
+ \overline{S_i(f)}=\epsilon_i S_i(\conj{f\circ\theta}).
+\end{equation}
+Indeed positivity gives Hermitian symmetry by polarization. Apply it
+against the empty packet, translate any compact ordered support into
+positive times, and use E3. The full density in Section~\ref{s:local}
+then gives the identity by continuity from distinct times and
+integration on flat tests. In the other direction
+\eqref{eq:reality} and E3 make the form Hermitian.
+\formal{\lean{WeakCovariance}{E1}, \lean{Packets}{E2}, \lean{Permutations}{E3},
+\lean{Cluster}{E4}, \lean{Reality}{reflection_iff},
+\lean{GappedReconstruction}{Basic}, \lean{Reconstruction}{Euclidean}.}
+
+\subsection{The Minkowski target and its analytic representative}
+
+Use signature $(+,-,-,-)$ and $V_+=\{(t,\vx):t>|\vx|_2\}$. We write
+$B_i$ for the Wightman distribution on the full joint Schwartz space.
+In formulas, $B_i(f)$ includes the transport of the argument to the
+time-last coordinates of the physical library. This change of order
+on positions does not relabel the tensor indices. For clarity we list
+the target conditions in the notation of this paper.
+
+\begin{itemize}
+\item Normalize at the empty word. Impose positivity of every finite
+matrix obtained as in \eqref{eq:gram}, with conjugate reversal,
+no time reflection or parity factor, and arbitrary joint Schwartz
+blocks. Hermiticity follows.
+\item Require common translation invariance and proper orthochronous
+Lorentz covariance. In the continuous interior of the tube the
+convention is $F_i(z)=\sum_j R_{ji}(\Lambda)F_j(\Lambda z)$.
+The boundary statement uses pullbacks of tests.
+\item On compact tests supported where adjacent points have spacelike
+difference, exchange those two sites and labels together.
+\item In momentum variables require support where
+\begin{equation}\label{eq:spectrum}
+ q_j=\sum_{\ell=j}^n k_\ell,\qquad
+ q_1=0,\qquad q_j\in\Cone\quad(2\le j\le n).
+\end{equation}
+Here $k_\ell$ is the momentum at the $\ell$th site and $n\ge1$.
+The inverse Fourier phase for a single event is
+$\exp(\mi(p^0 t-\vp\cdot\vx))$.
+\item Require factorization of translated joint blocks in the limit
+$a=\lambda v$, $\lambda\to+\infty$, for every fixed spacelike $v$
+and all Schwartz tests.
+\end{itemize}
+
+These are the component Wightman axioms of~\cite{tw}.
+The natural complex domain is
+\[
+ \tub_n=\{z\in(\C^4)^n:
+      \im(z_{j+1}-z_j)\in V_+ \ \ (1\le j<n)\}.
+\]
+There is no constraint on $\im z_1$. Write $D=\operatorname{diag}(\mi,1,1,1)$.
+The Wick chart of a rotation $U$ and permutation $\sigma$ is the inverse
+image of $\tub_n$ by $z\mapsto DUD^{-1}(z\circ\sigma)$. Denote their
+union by $\tub_n^{\rm rot}$. It contains $Dx$ exactly for $x\in\Dist_n$.
+We use this union throughout. We do not require a single-valued
+continuation to the full complex Lorentz orbit of the permuted tube.
+
+\begin{definition}[Full pairing]\label{def:pair}
+For every word there is a function $F_i$ holomorphic on
+$\tub_n^{\rm rot}$ that agrees on $\tub_n$ with the canonical spectral
+transform of $B_i$. The support condition~\eqref{eq:spectrum} holds,
+and the distributional limit of $F_i(\,\cdot+\mi y)$ is $B_i$ as
+$y\to0$ through the tube directions, on every joint Schwartz test.
+The trace $A_i(x)=p_i F_i(Dx)$ is continuous on $\Dist_n$ with a
+polynomial bound in $1+\norm{x}$ and the inverse distance between
+sites, with constants and degree allowed to depend on $i$. For each
+$f\in\Sch_n^0$ we have absolute integrability and
+\begin{equation}\label{eq:pair}
+                  S_i(f)=\int_{\Eu_n}p_i F_i(Dx) f(x)\,\diff x .
+\end{equation}
+\end{definition}
+Values on the coincidence set may be assigned arbitrarily. Equality
+of analytic functions is asserted on the indicated open domains.
+We also use the \emph{ordered pairing}, which requires the spectral
+representative on $\tub_n$ with its tempered boundary and
+\eqref{eq:pair} only for smooth compact tests in $t_1<\cdots<t_n$.
+\formal{\lean{Reduction}{Boundary}, \lean{ComplexCharts}{rotated},
+\lean{FullPairing}{WickPair}, \lean{FullPairing}{FullBoundary}.}
+
+\subsection{The quantitative statement}
+
+Write $\norm{x}=\norm{x}_\infty$ and let $|x|_2$ be the Euclidean norm
+on $\R^{4n}$. Define the seminorms
+\begin{align}
+ Q_m(f)&=\max_{|\alpha|\le m}\ \sup_x
+          (1+|x|_2^2)^{m/2}\abs{\partial^\alpha f(x)},\label{eq:Q}\\
+ P_m(f)&=\max_{0\le a,b\le m}\ \sup_x
+          \norm{x}^a\norm{\diff^b f(x)}_{\rm op}.\label{eq:P}
+\end{align}
+In $P_m$ the two indices vary independently. For a finite
+$T\subset\mathcal A$ write $i\in T^{[n]}$ if all its species belong
+to $T$, with every polarization allowed. The \emph{factorial condition}
+means that for each such $T$ there exist $s\in\N_{>0}$, $c>0$ and
+$\gamma\in\R$ such that
+\begin{equation}\label{eq:fac}
+ |S_i(f)|\le c(n!)^\gamma Q_{ns}(f)
+ \quad (n\ge1,\ i\in T^{[n]},\ f\in\Sch_n^0).
+\end{equation}
+The constants are chosen before the length. No product factorization
+of $f$ is assumed.
+
+\begin{theorem}[Quantitative reconstruction]\label{thm:quant}
+Euclidean data satisfying \eqref{eq:fac} admit a unique Wightman
+hierarchy in full pairing. For each finite $T$ there exist
+$w\in\N_{>0}$ and $A,L>0$ such that
+\begin{equation}\label{eq:out}
+ |B_i(f)|\le A L^{n^2} Q_{nw}(f)
+ \quad(n\ge1,\ i\in T^{[n]},\ f\in\Sch(\Eu_n)).
+\end{equation}
+Even the ordered pairing determines the distributions $B_i$.
+\end{theorem}
+\formal{\lean{OriginalGrowth}{OriginalGrowth}, \lean{OriginalGrowth}{OutputGrowth},
+\lean{OriginalGrowth}{tensor_os_original}, \lean{Reduction}{Boundary.unique}.}
+
+Here is the seminorm conversion we use on both sides. At order $ns$
+each of $P_{ns},Q_{ns}$ is bounded by the other multiplied by
+$(4n+1)^{ns}$. Coordinate vectors have norm one. Conversely expand a
+multilinear derivative of order $b$ on the coordinate axes, paying
+$(4n)^b$. The common weight in $Q$ controls every lower power of the
+sup norm. In the other direction split at $\norm{x}=1$ to pay for
+the weight using the unweighted and highest weighted seminorms.
+For $n\ge1$,
+\[
+ (4n+1)^{ns}\le (5\mathrm e)^{sn}(n!)^s,\qquad
+ (4n+1)^{ns}\le 10^{sn^2}.
+\]
+The first estimate follows from $n^n/n!\le \exp(n)$. Hence we can
+use $c\beta^n(n!)^\gamma P_{ns}$ in \eqref{eq:fac}. Any fixed geometric
+factor can be absorbed by increasing the factorial exponent and the
+leading constant, using $2^{n-1}\le n!$. At the output the second
+inequality suffices.
+\formal{\lean{OriginalGrowth}{originalGrowth_iff}, \lean{OriginalGrowth}{outputGrowth_iff}.}

@@ -1,0 +1,13 @@
+--- a/OSReconstruction/Wightman/Reconstruction/Core.lean
++++ b/OSReconstruction/Wightman/Reconstruction/Core.lean
+@@ -1488,3 +1488 @@
+-  exact congrFun
+-    (iteratedFDeriv_zero_fun (𝕜 := ℝ) (n := k)
+-      (E := NPointDomain d n) (F := ℂ)) x
++  exact (zeroDiagonalSubmodule d n).zero_mem k x hx
+@@ -1790 +1788 @@
+-    exact (contDiff_apply_apply ℝ ℝ i (0 : Fin (d + 1))).neg
++    exact (contDiff_apply_apply ℝ i (0 : Fin (d + 1))).neg
+@@ -1792 +1790 @@
+-    exact contDiff_apply_apply ℝ ℝ i j
++    exact contDiff_apply_apply ℝ i j

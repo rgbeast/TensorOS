@@ -1,0 +1,270 @@
+\section{Agreement of the two constructions}\label{s:agreement}
+
+Use any system of Section~\ref{s:multi} with \eqref{eq:timeR}.
+For a bare system apply Theorem~\ref{thm:canonical} first. All
+subsequent physical statements in that case refer to $M^+$. The
+Euclidean OS datum is unchanged. We compare all words, including
+those containing labels outside the distinguished set.
+
+\subsection{The analytic family and its boundary}
+
+Write $X_i$ for the Cartesian flat extension of the projected basis
+array and $B_i$ for its physical partner. Use $c_{iu}$ for the
+forward coefficients of Section~\ref{s:cartesian}, with $u$ running
+over original basis words, and $d_{ai}$ for the reverse coefficients
+including the given finite slot expansions. Write $W_a$ for the
+native boundary distributions of~\cite{multi} and $w_a$ for the
+product of the native Wick phases. They have modulus one and
+$\bar w_a\sigma_a=w_a$. Denote transport of native distributions to
+the coordinates used for $B$ by $\mathcal P$.
+
+\begin{theorem}\label{thm:compare}
+The Cartesian extension exists and satisfies both \eqref{eq:fac}
+and \eqref{eq:channel}. Its unique physical partner satisfies
+kinematics and \eqref{eq:out}. For every word,
+\begin{align}
+ M_a(f)&=\sum_i d_{ai}X_i(f) \qquad(f\in\Test_n^\circ),\label{eq:cnative}\\
+ w_a^{-1}\mathcal P W_a&=\sum_i d_{ai}p_i B_i,\qquad
+ p_i B_i=\sum_u c_{iu}w_u^{-1}\mathcal P W_u. \label{eq:decode}
+\end{align}
+The physical identities hold on the whole joint Schwartz space,
+and the corresponding analytic identities hold on the open tube.
+For any finite list of words of equal length,
+\begin{equation}\label{eq:rels}
+ \sum_a z_a M_a=0\quad\Longleftrightarrow\quad
+       \sum_a z_a w_a^{-1}\mathcal P W_a=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Theorems~\ref{thm:core} and~\ref{thm:cart}, preserving
+\eqref{eq:channel} by finite mixing. The decoder gives
+\eqref{eq:cnative} on joint tests. Both tube constructions integrate
+to these Euclidean values on ordered tests after removal of the
+displayed phases. They therefore agree pointwise there by continuity.
+In difference coordinates the ordered Wick slice is open in a
+maximal totally real plane. Holomorphic uniqueness gives the identity
+on the full tube. Taking the common vertical boundary proves the
+first physical identity. Conversely the lifted native function
+represents this combination of Cartesian distributions, so
+convergence on joint tests holds even with independently varying
+future imaginary differences tending to zero. Length zero follows
+from normalization.
+\formal{\lean{AllReconstruction}{reconstruct}, \lean{AllReconstruction}{reconstruct_bare},
+\lean{AllKernels}{same_tube}, \lean{AllBoundary}{identity},
+\lean{AllBoundary}{limit}.}
+
+Apply the same argument to the forward expansion for the second
+identity. The two complex algebraic spans at each length are
+therefore equal. To prove \eqref{eq:rels} continue the zero
+combination from compact tests as above. In reverse, the zero
+tempered boundary has zero holomorphic representative. The resulting
+combination vanishes at the ordered points and hence on the connected
+noncoincidence set by real analyticity. Integration gives zero on the
+whole compact domain.
+\end{proof}
+\formal{\lean{AllLinks}{reverse}, \lean{AllLinks}{equality},
+\lean{AllLinks}{native_relations}.}
+
+For a named Cartesian tensor the native factor $-\mi$ per time
+index cancels the factor $\mi$ on the matching component. There is
+no justification for omitting the factors in an arbitrary multiplet
+basis. In particular, \eqref{eq:rels} concerns \emph{normalized}
+boundary values.
+
+\subsection{The cost of changing the physical observables}
+
+The span statement for a common input leaves open the following
+question. Can a more general system of channels simulate the scalar
+examples excluded by the Euclidean estimate, if we are allowed to
+choose a new linear combination of physical words at each order?
+
+\begin{corollary}\label{cor:cost}
+Write $D_n$ for the physical partner of $S^{(p)}$ in
+Theorem~\ref{thm:sharp}. Consider exact identities
+\begin{equation}\label{eq:cost}
+ D_n=\sum_{j=1}^{m_n} z_j\,\mathcal P W_{a(j)},\qquad
+ L_n=\sum_{j=1}^{m_n}\abs{z_j}\prod_{k=1}^n C_{a(j)_k}.
+\end{equation}
+Each $a(j)$ is a word of length $n$ in a system with \eqref{eq:timeR}
+and constants from \eqref{eq:channel}. The system itself, the list of
+words and the coefficients may vary with $n$. Then representations
+with $L_n\le C^n$ for all $n$ and one $C\ge1$ exist if and only if
+$p\le8$. In fact, every such identity at $n=(8r)^4$ satisfies
+\[
+                 2(n!)^2 L_n\ge r^{np}\qquad(r=1,2,\ldots).
+\]
+\end{corollary}
+
+\begin{proof}
+For any reconstructed Cartesian component $B_i$, the physical
+identity in \eqref{eq:cost} with $B_i$ on the left is equivalent to
+the compact Euclidean identity
+\[
+             X_i=\sum_j p_i z_j w_{a(j)} M_{a(j)}.
+\]
+Here $X$ may come from a different input. Apply the uniqueness
+argument of \eqref{eq:rels} to the difference of the two sides.
+For the scalar in the corollary, use \eqref{eq:channel} term by term.
+Pass to point values with the bumps of Section~\ref{s:gaussian},
+taking the separation up to one after the finite sum. All phases
+have modulus one. The resulting bound at the integer box is
+$2(n!)^2 L_n$, whereas its density is at least $r^{np}$.
+
+If $p>8$, the bound $n!\le n^n$ gives $L_n>C^n$ as soon as
+$r>2C\cdot 8^8$. For $p\le8$ use the single scalar channel constructed in
+Section~\ref{s:multi} and undo the phase. This works for every order
+with one system and one constant.
+\end{proof}
+\formal{\lean{ChannelCost}{change_coefficients}, \lean{ChannelCost}{point_cost},
+\lean{ArityCost}{grid_cost}, \lean{ArityCost}{cost_lower_bound},
+\lean{ArityCost}{exponential_cost_iff}.}
+
+A fixed finite substitution $\sum_j u_j\phi_{a_j}$ at each site has
+$L_n=(\sum_j\abs{u_j}C_{a_j})^n$ before collecting repeated words, so
+it too is excluded for $p>8$. The cost is weighted by the constants
+of the chosen estimate. There is no assertion here about arbitrary
+sequences of unbounded cost or limits of observables.
+\formal{\lean{ArityCost}{mixing_cost}, \lean{ArityCost}{excluded_physical_mixture}.}
+
+\subsection{Four Hilbert spaces}
+
+Write $E$ for the Cartesian reflection completion, $O$ for the
+complex OS space of~\cite{multi}, and $G$ for the GNS space of the
+native $W$. Use $T$ for the positive completion of Cartesian physical
+packets. With E4 we realize $T$ as $\CalH_{\rm W}$ in
+Theorem~\ref{thm:unitary} and denote that theorem's unitary by $P$.
+
+\begin{theorem}\label{thm:square}
+There are unitaries $R:E\to O$, $J:G\to O$ and $U:T\to G$ determined
+respectively by Euclidean chains, the native boundary state
+prescription and physical packets. They preserve the vacua.
+$R$ intertwines every nonnegative time shift. $J$ intertwines
+spacetime translations with the native OS action. In particular the
+isometry with the packet prescription used in~\cite{multi} is onto.
+Under E4 we have $JUP=R$, so we obtain the commutative diagram
+\[
+ \begin{array}{ccc}
+ E & \xrightarrow{\ \ P\ \ } & T\\[-1pt]
+ {\scriptstyle R}\downarrow & &\downarrow{\scriptstyle U}\\[-1pt]
+ O & \xleftarrow{\ \ J\ \ } & G .
+ \end{array}
+\]
+For a matching cyclic operator realization the physical packet
+unitary intertwines the full proper orthochronous Poincaré actions,
+takes the common packet domains onto each other and identifies the
+closed graphs in both directions of the change of fields.
+\end{theorem}
+
+\begin{proof}
+We detail the ranges of the maps. For $R$, send a Cartesian chain
+to its finite linear combination of native chains with coefficients
+$c_{iu}$. The Gram identity follows by the product of the signs on
+the left and the reality of the coefficients. In the bare case one
+uses the symmetrized kernel. The inverse expansion of every native
+chain shows that the range contains a total set. Shifting the
+product tests proves the time assertion, and the empty chain fixes
+the vacuum. In particular simplicity of the fixed space on $O$ at
+any one positive time is equivalent to clustering of $B$.
+\formal{\lean{AllSpace}{total}, \lean{AllDynamics}{unitary},
+\lean{AllDynamics}{cluster}.}
+
+For $J$ use the native map taking a GNS packet to its vector
+boundary value in $O$. The earlier Gram identity yields an isometry.
+We need the specific map on packets, since preserving just vacuum
+and time would leave its range undetermined. Take $v$ perpendicular
+to all these boundary states. Pair the native holomorphic \emph{state}
+with $v$. The state tube requires its first imaginary position to be
+future as well as all its successive imaginary differences. The
+ramp $y_j=j\eta$, $1\le j\le n$, puts every increment including the
+first at $\eta$. Pairing through compact integrals gives a zero weak
+trace along the ramp. Uniqueness of the weak trace gives zero
+throughout the state tube.
+\formal{\lean{GNSCoordinates}{ramp_mem}, \lean{GNSRaw}{raw_limit},
+\lean{GNSZero}{tube_zero}.}
+
+To read the Wick values, center the translated native bumps at a
+strictly positive ordered configuration. Their supports eventually
+lie in separate slabs. Against any native chain, the earlier state
+kernel on Wick points gives the limiting pairing. Remove $w_u$ and
+sum with the coefficients $c_{iu}$. The very same linear combinations
+of chains have a norm limit by the Cartesian point construction and
+$R$. Density identifies that limit with the combination of Wick
+values. Include the empty state directly. Thus $v$ annihilates $R$
+of every point vector, and $v=0$. The range of the isometry is closed,
+so it is all of $O$. Spatial covariance of the state kernel and
+the time law give the translation formula. Time $t$ acts as the
+native real-time group at $-t$.
+\formal{\lean{GNSTests}{weak_limit}, \lean{GNSPoint}{point},
+\lean{GNSTotal}{original_total}, \lean{GNSUnitary}{forced},
+\lean{GNSUnitary}{onto}, \lean{GNSUnitary}{on_translations}.}
+
+Transport the tests to common coordinates. If $|a,f\rangle$ denotes
+a packet, the physical map and its inverse expansion are
+\begin{align}
+ U|i,f\rangle_T &=p_i^{-1}\sum_u c_{iu}w_u^{-1}|u,f\rangle_G ,
+ \label{eq:physmap}\\
+ |a,f\rangle_G &=w_a\sum_i d_{ai}p_i\,U|i,f\rangle_T .
+\end{align}
+Apply \eqref{eq:decode} to the joint reflected pair, now with
+physical conjugate reversal. The phases on the reversed word match
+because $\bar w_a\sigma_a=w_a$ and the Cartesian coefficients
+respect parity. This gives equality of Gram matrices at arbitrary
+pairs of lengths. Test the reverse expansion against every packet
+to obtain it in the quotient. The algebraic spans already match
+before completion.
+\formal{\lean{GNSGram}{gram}, \lean{GNSGram}{decode},
+\lean{GNSSpace}{span_eq}, \lean{GNSSpace}{completion}.}
+
+For commutation, take $v\in T$ in the clustered realization.
+Pair the combination of native vector tubes with $JUv$, using the
+coefficients of \eqref{eq:physmap} multiplied by $p_i$. Its weak
+trace is the functional $f\mapsto p_i\langle v\mid i,f\rangle_T$
+by that formula. The physical Fourier--Laplace representative of
+this functional has the full state support including the initial
+momentum. The two holomorphic functions with this trace agree.
+Reading them at Wick points gives $JUP=R$ on the point vectors,
+hence everywhere. In particular this identifies the heat evolution
+with the same $U$.
+\formal{\lean{GNSFunctional}{supported_entry}, \lean{GNSTrace}{joint_trace},
+\lean{GNSEquality}{physical_point}, \lean{GNSSquare}{commutes}.}
+
+To compare boosts, use the decomposition into two spatial rotations
+and one plane rotation on a complex path reaching the embedded
+Lorentz transformation at imaginary angle. On the real axis the
+Haar coefficients intertwine by Section~\ref{s:cartesian}.
+Insert both Wick phase changes. The native entries along the path
+are entire by the complex boost assumption and multiplication by
+constant matrices. Continue the finite identities in the angle.
+Together with the change of test coordinates this proves
+intertwining of the Poincaré actions on packets and then on their
+completions. Joint continuity of the native action follows already
+without E4. Products of Schwartz functions give a total set with
+continuous orbits, and the group acts isometrically. We use the
+ordinary topology on the translation vector and Lorentz matrix.
+\formal{\lean{GNSRows}{lorentz_rows}, \lean{GNSFrame}{frames},
+\lean{GNSPoincare}{poincare}, \lean{GNSTopology}{continuous_action},
+\lean{GNSTopology}{continuous_representation}.}
+
+Finally give the native GNS space the operators of left concatenation
+by joint packets. The adjoint relation with conjugate reversal
+implies descent through the null space and closability. The invariant
+domain is the image of the native algebraic embedding. The
+coefficients in \eqref{eq:physmap} factor under concatenation.
+Expanding one slot at a time with an arbitrary right packet held fixed
+gives the inverse relation on this whole domain. Therefore $U$
+maps the two domains onto one another and intertwines both families
+of operators there, with the same changes of coordinates. Apply
+$U\oplus U$ to the graphs and take closures. For a finite sum we take
+the closure \emph{after} forming the sum on the common domain.
+\end{proof}
+\formal{\lean{GNSInsertion}{domain_range}, \lean{GNSFields}{closable},
+\lean{GNSFields}{tempered}, \lean{GNSReadback}{decode_left},
+\lean{GNSIntertwine}{graphs}, \lean{GNSCommon}{native_graphs},
+\lean{GNSAgreement}{any_system}, \lean{GNSAgreement}{complete}.}
+
+No essential self-adjointness assertion enters this comparison.
+Without E4, the arguments for $R,J$ and the packet completion $U$
+do not require the invariant subspace to be one-dimensional. The
+stronger simultaneous assertion uses the clustered operator
+reconstruction of~\cite{tw}.

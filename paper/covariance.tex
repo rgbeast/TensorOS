@@ -1,0 +1,121 @@
+\section{The Lorentz law and spacelike exchange}\label{s:cov}
+
+Equation~\eqref{eq:ward} was needed only for the spectrum. We now
+prove the finite transformation law directly from the ordered Wick
+identity. This argument also applies whenever a holomorphic family
+on the forward tube with this identity is obtained by a different
+construction.
+
+\subsection{A complex orbit}
+
+For any ordered $x$ and any real Euclidean motion $x\mapsto Ux+a$
+with ordered image, testing on a small common neighborhood gives
+\begin{equation}\label{eq:overlap}
+ p_i F_i(Dx)=
+       \sum_j R_{ji}(U)p_j F_j\big(D(Ux+a)\big).
+\end{equation}
+This is E1 and the fundamental lemma for continuous densities.
+It does not require that the motion preserve the entire ordered
+chamber.
+
+\begin{proposition}\label{prop:orbit}
+On $\tub_n$ the family satisfies
+\begin{equation}\label{eq:lorentz}
+      F_i(z)=\sum_j R_{ji}(\Lambda)F_j(\Lambda z+b)
+\end{equation}
+for every proper orthochronous Poincaré motion. Its represented
+tempered boundary has the distributional covariance law.
+\end{proposition}
+
+\begin{proof}
+Factor $\Lambda=B_d(t)K$ as a boost of rapidity $t$ followed in
+matrix order by a spatial rotation $K$. In the time and $d$ plane
+use the entire boost matrix with diagonal entries $\cosh t$ and
+off-diagonal entries $\sinh t$, fixing the transverse plane. Put
+\[
+ L(\lambda)=B_d(\lambda t)K,\qquad
+ b(\lambda)=(\lambda b^0,\mathbf b).
+\]
+For real $\lambda$ these transformations preserve the tube.
+At $\lambda=\mi s$ the displacement is $D(sb^0,\mathbf b)$ and
+$L(\mi s)D=D U(s)$ for a real $U(s)\in\SO(4)$. In the boost plane
+the conjugated rotation has rows $(\cos(st),\sin(st))$ and
+$(-\sin(st),\cos(st))$ before composition with $K$. In particular
+\[
+             p_i R_{ji}(L(\mi s))=p_j R_{ji}(U(s)).
+\]
+This is the one-slot matrix identity multiplied over all sites and
+slots. It applies to tensors of different ranks in the same word.
+
+At $z=Dx$ with strictly ordered $x$, the right side of
+\eqref{eq:lorentz} using $L(\lambda),b(\lambda)$ is holomorphic
+on the open set where its argument stays in $\tub_n$. This set
+contains the whole real axis. Near $\lambda=0$ on the imaginary axis
+the equality follows from \eqref{eq:overlap}. Holomorphic uniqueness
+on the component containing the real axis gives the value at
+$\lambda=1$. The ordered Wick points form a relatively open subset
+of a maximal totally real plane. Uniqueness there continues the
+identity throughout the convex tube. Testing and changing variables
+gives the boundary law, since the transformed imaginary directions
+remain inside the cone.
+\end{proof}
+\formal{\lean{Orbit}{endpoint}, \lean{WeakCovariance}{E1.trace},
+\lean{Covariance}{wick_covariant}, \lean{Covariance}{covariance},
+\lean{WeakCovariance}{E1.boundary}.}
+
+\subsection{Holomorphic charts at noncoincident Wick points}
+
+For an ordering chart $(U,\sigma)$ on $\tub_n^{\rm rot}$ use the branch
+\begin{equation}\label{eq:branch}
+  p_i^{-1}\sum_j R_{ji}(U)p_{j\circ\sigma}
+          F_{j\circ\sigma}\big(DUD^{-1}z_\sigma\big).
+\end{equation}
+Suppose two charts meet at $z=Dx+\mi Dy$ with real $x,y$.
+The imaginary time components of the transformed argument are the
+times of $Ux_\sigma$. The strict cone inequalities imply that they
+are ordered. Thus $Dx$ belongs to the same intersection. A real Wick
+neighborhood of $Dx$ is also present. On this neighborhood both
+branches coincide by E1, E3 and compact testing as in
+\eqref{eq:realcharts}. Each chart is the inverse image of an open
+convex region by a complex linear map. Their intersection is convex,
+so uniqueness gives equality on the full intersection.
+
+These branches glue to a holomorphic function on the stated union,
+agreeing with the original kernel in the identity chart. A Wick
+configuration with a coincidence cannot belong to any ordering chart.
+Every other Wick configuration lies in one by Lemma~\ref{lem:axis}.
+In view of \eqref{eq:fullreal}, the Wick integrals on the whole
+flat space follow. No choice outside the chart union affects these
+identities.
+\formal{\lean{ComplexCharts}{intersection_unique}, \lean{AnalyticAtlas}{branch},
+\lean{AnalyticAtlas}{atlas_analytic}, \lean{AnalyticAtlas}{atlas_represents}.}
+
+\subsection{One spacelike face at a time}
+
+Fix adjacent sites with spacelike real difference $(s,\mathbf a)$.
+Give all the other successive gaps strictly positive imaginary times,
+with equal imaginary parts at the chosen pair. Choose a spatial unit
+$d$ with $d\cdot\mathbf a>|s|$. For a small angle $t>0$ the rotation
+in the time and $d$ plane, conjugated by $D$, sends the imaginary
+part of this gap to
+\[
+                 \sin(t)\,(d\cdot\mathbf a,\ s d)\in V_+.
+\]
+The other gaps stay strictly inside by openness. The face point
+therefore has a common analytic neighborhood for the original and
+exchanged orderings, using \eqref{eq:branch}. For the exchanged
+ordering one pulls back by the adjacent permutation, including the
+same permutation of labels. Its limiting value at the face agrees.
+
+On a compact spacelike test support, for fixed values of the other
+heights, the difference tends uniformly to zero as the missing
+imaginary gap tends to zero. To see the uniformity, take any
+hypothetical sequence of failures and a convergent subsequence of
+support points. The single common chart at the limit contradicts
+continuity. Integrate first in this limit, then let the other heights
+tend to zero. The iterated approach can be arbitrarily tangential.
+The all-directions boundary theorem in Section~\ref{s:boundary}
+identifies the two limits with the respective Wightman pairings.
+This is precisely adjacent locality on compact spacelike supports.
+\formal{\lean{Tilt}{tilt_spacelike}, \lean{Exchange}{common_extension},
+\lean{WeakJump}{weakJump_zero}, \lean{Locality}{E3.locality}.}

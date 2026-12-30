@@ -1,0 +1,200 @@
+\section{Comparison with multichannel reconstruction}\label{s:multi}
+
+Boston's \emph{Aperanton}~\cite{multi} supplies an earlier Lean
+reconstruction in four dimensions, including mixed tensor channels.
+The comparison below concerns a specific theorem and its inputs.
+It is important to distinguish the construction of boundary values
+from the construction of a model satisfying its hypotheses.
+
+\subsection{The earlier theorem}
+
+Use the record \code{MCTensorSO4System} of~\cite{multi}, called a
+\emph{system} in this section. We spell out the assumptions relevant
+here. Write $M_a(f)$ for a mixed word and $\sigma_a$ for the product
+of its channel signs. System data include the following.
+\begin{itemize}
+\item Complex linear functionals on the joint compact domain away
+from coincidences, including a specified scalar part, with normalization,
+translations, permutations, real values on real tests and
+\eqref{eq:channel}. The support definition using a bounded set and a
+strictly positive separation gives precisely $\Test_n^\circ$.
+\item The real part of the quadratic form on real slab chains with
+complex coefficients is nonnegative. The form uses the signs of
+the reflected channels. It has a real matrix $Q$ before
+symmetrization, and the actual OS kernel is $K=(Q+Q^{\mathsf T})/2$.
+\item Finite-dimensional sectors with specified basis labels.
+Every other label has a finite real expansion compatible with the
+signs, valid inside any word. Sector rotations are continuous real
+representations, with covariance on basis words and parity laws for
+spatial rotations and rotations in the $01$ plane. The system also
+provides complex orthogonal group representations compatible with
+the real matrices via Wick phases, with holomorphy along the complex
+boost parameter.
+\item There are distinguished scalar, pseudoscalar, stress and
+curvature components with specified signs and representation laws.
+Other labels are allowed in the fixed channel type.
+\end{itemize}
+In addition the tube constructor takes the hypothesis
+\begin{equation}\label{eq:timeR}
+             M_a(f\circ\theta)=\sigma_a M_a(f). \tag{R}
+\end{equation}
+We call a system \emph{bare} when we make no assumption of
+\eqref{eq:timeR}. The matrix parity laws alone do not supply it.
+
+For one and the same system with \eqref{eq:timeR}, the construction
+in~\cite{multi} gives a holomorphic kernel on each difference tube,
+the ordered Wick integral, convergence to tempered distributions on
+joint Schwartz tests, covariance on mixed basis words, locality and
+Borchers positivity. The construction uses Mellin continuation and a
+doubling argument. It gives a GNS Poincaré action with continuous
+translations and an isometry into the complex OS space preserving
+the vacuum and intertwining real time with the prescribed sign.
+No clustering or mass gap is needed for this list. The following
+client checks composition of these results using only the external
+proofs and their dependencies.
+\formal{\lean{Composition}{ordered}, \lean{Composition}{boundary},
+\lean{Composition}{covariance}, \lean{Composition}{locality},
+\lean{Composition}{positive}, \lean{Composition}{realization}.}
+
+The separation of assumptions raises three questions. Which part of a
+bare system is determined by its reflected space with its labelled
+vectors? Can one recognize the possible data on the distinguished
+channels? On common inputs, do the two analytic constructions yield
+the same distributions and operators?
+
+\subsection{The part determined by the reflected form}
+
+\begin{theorem}\label{thm:canonical}
+For every bare system define
+\begin{equation}\label{eq:plus}
+ M_a^+(f)=\tfrac12\big(M_a(f)+\sigma_a M_a(f\circ\theta)\big).
+\end{equation}
+These functionals belong to a system with \eqref{eq:timeR} giving
+exactly the same OS datum. They are the unique such family even
+allowing different choices of bases and signs. The vacuum row of
+$K$ suffices for determination. For the original system the following
+are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Equation~\eqref{eq:timeR} holds.
+\item $Q$ is symmetric.
+\item $Q$ is positive semidefinite in the full complex sense.
+\item The Cartesian array obtained from its basis words has a unique
+basic flat extension with \eqref{eq:fac}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every $R\in\SO(4)$ is of the form $U R_{01}(t)V$ with $U,V$
+spatial. Align the spatial part of $Re_0$ and use a plane rotation
+to bring the resulting vector to $e_0$. The remaining rotation
+fixes $e_0$. Thus the two assumed parity laws give
+\eqref{eq:parity}. Apply Theorem~\ref{thm:cart}. The finite expansions
+of additional labels extend the inverse formula to all words.
+They also express every chain vector in the span of the basis
+vectors with the same product test, by testing against all chains.
+\formal{\lean{AllRotations}{decomposition}, \lean{AllRotations}{parity_action},
+\lean{AllInput}{invariant}, \lean{AllWords}{expands_core},
+\lean{AllWords}{expands_state}.}
+
+Reality on real tests identifies the adjoint average in
+Proposition~\ref{prop:part} with \eqref{eq:plus}. Keep the bases,
+signs, representation data and channel constants, and take the
+scalar restriction of $M^+$ as the scalar part. The compatibility
+of signs makes the slot expansions valid after projection.
+Conjugate rotations and translations by $\theta$. Reflection preserves
+the shell and its volume, so the original bound still works. The new
+pair is $K$ by interchanging the two blocks. Consequently the entire
+real OS datum is unchanged. Applying the operation again changes
+nothing. The equivalence of (i)--(iv) now follows from positivity of
+the symmetric part, the fixed point assertion in
+Proposition~\ref{prop:part} and the two finite changes of coordinates.
+\formal{\lean{AllForms}{projected_pair}, \lean{AllCanonical}{canonical},
+\lean{AllCanonical}{unchanged}, \lean{AllCanonical}{native_iff},
+\lean{AllCanonical}{symmetric_iff}, \lean{AllCanonical}{extension_iff}.}
+
+The vacuum entries give $M^+$ on products in positive ordered
+slabs. Each projected word has an analytic density, since it is a
+finite combination of Cartesian words. Concentration followed by
+real analytic determination on $\Dist_n$ recovers the entire compact
+functional. This argument does not require the same representation
+choices in the two systems. Conversely, if two projected families
+agree, a difference in the product sign of a left chain would give
+opposite diagonal entries in the two kernels. Both must vanish.
+Such rows are zero by positivity, so the two kernels agree everywhere.
+The real OS datum recovers $K$ on single generators, proving uniqueness.
+\end{proof}
+\formal{\lean{AllReadings}{vacuum_iff}, \lean{AllUniqueness}{kernel_iff},
+\lean{AllUniqueness}{datum_iff}, \lean{AllUniqueness}{unique}.}
+
+There is further rigidity. Suppose a single label has different
+signs in the two realizations. Bring its site to the first position.
+Translate a chain so that precisely the first slab is at negative
+time. Its value is a kernel entry multiplied by that site's sign.
+The kernels and projected words agree, so this value must be zero.
+Determination and permutation show that every projected word containing
+the label vanishes. This removes the ambiguity in the Wick phases
+on nonzero words. The native tube values and tempered boundaries
+of the projected systems are then identical by uniqueness.
+\formal{\lean{AllCut}{read}, \lean{AllSigns}{invisible},
+\lean{AllIntrinsic}{intrinsic_tube}, \lean{AllIntrinsic}{intrinsic_project}.}
+
+\subsection{The range on distinguished components}
+
+Prescribe on compact tests all mixed words $Y$ in the four distinguished
+sets of labels, including the empty word. There are $1+1+16+256=274$
+labels. The last two sets use ordered indices without imposing
+additional identities on the fields. Write $P(Y)$ for the Cartesian
+array in which the pseudoscalar is replaced by the alternating tensor
+$\varepsilon_{\alpha\beta\gamma\lambda}$ times that component, with
+$\varepsilon_{0123}=1$. Reading $0123$ gives a left inverse.
+
+\begin{proposition}\label{prop:lift}
+Require normalization, translations, rotations and symmetry on $P(Y)$,
+and reality on real tests and \eqref{eq:channel} on $Y$.
+Together with real-part positivity on chains of $P(Y)$, these are
+necessary and sufficient for extension to a bare system. With full
+positivity in its place they are necessary and sufficient for extension
+to a system satisfying \eqref{eq:timeR}.
+\end{proposition}
+
+\begin{proof}
+Restriction gives the stated conditions. For the converse use just
+the four distinguished sectors. Give every other label positive
+sign and the zero expansion. Set every word containing such a label
+to zero. Finite sums for positivity reduce to the original labels.
+The alternating tensor has the determinant law, odd time sign and
+one time index on its nonzero entries. For the last two sectors use
+the second and fourth tensor powers, with complex matrices conjugated
+by the Wick phases. Their entries on the boost path are entire.
+These choices provide all fields of the record. For the stronger
+assertion, full positivity gives the adjoint law after compact
+extension, which together with reality gives \eqref{eq:timeR}.
+\end{proof}
+\formal{\lean{LiftData}{Common}, \lean{LiftTheorem}{bare_iff},
+\lean{LiftReflection}{intrinsic_iff}, \lean{LiftProjection}{Bare.unique}.}
+
+Here are three consequences. Put $Y_z=G_{p,n}\prod_k b_{a_k}$ at
+length $n$ with one-site weights $(1,z,0,0)$ in the order listed
+above. For $z=-\bar z$ the odd time sign gives the conjugate on the
+left, so the chain matrices are congruences of positive matrices.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Prescribing just the scalar $G_p$ is possible with
+\eqref{eq:timeR} exactly for $p\le8$. Take $Y_0$ for sufficiency.
+For $p>8$ Theorem~\ref{thm:sharp} and stability of \eqref{eq:channel}
+even exclude recovery by any fixed finite mixture of labels of a
+bare system.
+\item For $1\le p\le8$ and $z=\mi$ there is a clustered tensor
+reconstruction satisfying the channel bound. A scalar--pseudoscalar
+pair has a nonzero imaginary value on a real test, precluding a
+bare system on these prescribed labels. This obstruction depends on
+the choice of phases.
+\item For $p\le8$ let $Z=Y_0+\mi(Y_{\mi}-Y_{-\mi})$. This is real
+on real tests. Its perturbation of the quadratic form is purely
+imaginary, even on complex superpositions. But its mixed two-point
+value is $-2G_{p,2}$, even under time reflection despite its odd
+sign. Thus $Z$ extends to a bare system and to none with
+\eqref{eq:timeR}. This exhibits strictness precisely where the
+earlier theorem imposes an additional hypothesis.
+\end{enumerate}
+\formal{\lean{LiftSharp}{scalar_iff}, \lean{Exclusion}{excluded_mixture},
+\lean{LiftComplex}{same_shell_separation}, \lean{LiftSkew}{weak_is_strict}.}

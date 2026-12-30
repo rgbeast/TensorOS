@@ -1,0 +1,185 @@
+\section{From reflected squares to arbitrary joint tests}\label{s:factorial}
+
+\begin{theorem}[Uniform growth]\label{thm:uniform}
+Under the basic axioms the following four assertions are equivalent
+with constants allowed to depend on the finite species set $T$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The joint factorial bound \eqref{eq:fac}.
+\item The real reflected estimate \eqref{eq:diagonal} at every
+admissible target.
+\item The local $L^1$ estimate \eqref{eq:packet} for arbitrary smooth
+packets of the specified support.
+\item The density $A_i$ on $\Dist_n$ obeys
+\begin{equation}\label{eq:noncoincident}
+ |A_i(x)|\le (D_0n^a)^n
+       \left(\frac{1+\norm{x}}{\delta}\right)^{bn}
+\end{equation}
+for some $D_0>0$, $a,b\in\N$, all $n\ge1$, $i\in T^{[n]}$, and
+all $0<\delta\le1$ with $\norm{x_j-x_l}\ge\delta$ when $j\ne l$.
+\end{enumerate}
+\end{theorem}
+The density in (iv) exists under the basic axioms alone, with
+polynomial bounds at each length separately. We prove this along the
+way. The theorem supplies the analytic implications used to prove
+Theorem~\ref{thm:levels}.
+\formal{\lean{DiagonalEquivalence}{density_growth_iff},
+\lean{DiagonalEquivalence}{reflected_original_iff},
+\lean{ReadingGrowth}{local_packet_growth_iff}.}
+
+\subsection{Two estimates in the positive chamber}
+
+Assume (i). The conversion in Section~\ref{s:axioms} provides fixed
+parameters in \eqref{eq:window} for all lengths. Apply
+Lemma~\ref{lem:wave} and the density bound following it at the
+$2n$-site configuration $(\theta x^\vee,x)$. Its successive gaps
+are at least $2d$, including the middle gap. We may take
+$\rho=d/8$ and $R=1+\norm{x}+8n$. The window used for localization
+now includes lengths through $4n$. Every fixed polynomial in
+$2n,R,\rho^{-1}$ is bounded here by $C w(x,d)^b$. This gives (ii).
+
+Suppose (ii) holds. In the ball of radius $d/2$ the target with
+spacing reduced to $d/2$ is admissible and the weight increases
+by a factor at most two. The norm squared in \eqref{eq:point} is
+bounded there by $(2^b C w^b)^{2n}$. A compact packet is represented
+by the Bochner integral $\int f(y)v_i(y)\,\diff y$. Pairing against
+packet vectors verifies this identity, using the ordered density.
+Equivalently one can expand the squared norm as a double integral
+and apply Cauchy--Schwarz pointwise. The result is (iii), with
+$C'=2^b C$ and $b'=b$. Conversely choose normalized packets
+shrinking to the target and use continuity to obtain (ii) from (iii).
+\formal{\lean{ReflectedRate}{OSGrowth.reflected}, \lean{PacketEstimate}{packet_bound},
+\lean{LocalPacketGrowth}{ReflectedGrowth.packets}.}
+
+\subsection{Rotation with polynomial loss}
+
+We must still pass from special squares of \emph{even} length to
+general configurations, including those with equal times. An
+unspecified separation constant at every length, sufficient in a
+fixed-order argument, could destroy the factorial bound.
+
+There is a close two-dimensional precedent for the scale $n^{-2}$.
+Adamo, Moriwaki and Tanimoto~\cite[Lemma~3.2]{amt} discard short arcs of
+bad directions and credit Simon's Lemma~II.11. We count grid points
+in four dimensions. This has the advantage of requiring only finite
+sums and proper coordinate rotations.
+
+\begin{lemma}[Separating a list]\label{lem:axis}
+Given $N$ vectors in $\R^4$ there exists $U\in\SO(4)$ such that
+$\norm{v}\le 8N |(Uv)^0|$ for each vector in the list.
+\end{lemma}
+\begin{proof}
+Choose a point $u$ in $\{0,\ldots,N\}^4$. For a given nonzero $v$
+discard points with $2|u\cdot v|<\norm{v}$. Fix a coordinate $j$
+of maximal $|v_j|$. On each line with the other three coordinates
+fixed there is at most one discarded integer, since the prohibited
+interval is open of length one. Zero vectors discard nothing.
+The union discards at most $N(N+1)^3<(N+1)^4$ points. Take a
+surviving $u$ and use proper coordinate plane rotations to make $Uu$
+a time vector. The Euclidean dot product is preserved and
+$|(Uu)^0|\le4N$. Therefore
+$\norm{v}\le 2|(Uu)^0|\,|(Uv)^0|$. There is no division by the length
+of $u$, including when all the vectors vanish.
+\end{proof}
+\formal{\lean{AxisGrid}{select}, \lean{QuantitativeOrder}{project},
+\lean{QuantitativeOrder}{quantitative}.}
+
+For $x\in\Dist_n$ use all $n^2$ ordered differences, zero differences
+included. Rotate and sort the times of the sites, obtaining $y$
+with all gaps at least $\delta/(8n^2)$ and $\norm{y}\le4\norm{x}$.
+For a single site the gap condition is empty. On the open set with
+this ordering put
+\begin{equation}\label{eq:realcharts}
+        A_i(x)=\sum_j R_{ji}(U)\, A_{j\circ\sigma}(Ux_\sigma),
+        \qquad x_\sigma=x\circ\sigma .
+\end{equation}
+Here the quantities on the right are the ordered densities. By E1,
+E3 and the unit absolute Jacobian, each chart represents $S_i$ on
+compact tests in that chart. Continuity gives agreement on overlaps.
+This defines $A_i$ on $\Dist_n$. It also shows why a distribution
+supported on a time tie away from coincidences cannot be added.
+
+For the uniform bound translate $y$ forward by $1+\norm{y}$ in
+time, writing $y'$ for the result. Use $d=\delta/(16n^2)$. Then
+$(y',d)$ is admissible and
+\begin{equation}\label{eq:chartcost}
+ w(y',d)\le 24 n^3(1+\norm{x})/\delta .
+\end{equation}
+Indeed $\norm{y'}\le1+2\norm{y}$. For each term of
+\eqref{eq:realcharts} use translation invariance and Cauchy--Schwarz
+against the unit vacuum in \eqref{eq:point}. Taking the square root
+in (ii) gives $(C w(y',d)^b)^n$. With $p$ an upper bound on the
+ranks on $T$, the sum contains at most $(4^p)^n$ terms and their
+coefficients have modulus at most one. This proves (iv) with
+\[
+                        D_0=4^p C\,24^b,\qquad a=3b.
+\]
+For the qualitative assertion at a fixed length, use the ordered
+density bound from Section~\ref{s:local} directly on the sorted
+chart. Its dependence on position and inverse gap is polynomial
+with constants now allowed to vary with length.
+\formal{\lean{SafeChart}{budget}, \lean{DensityGrowth}{ReflectedGrowth.density}.}
+
+\subsection{Integrating the singularities}
+
+Set $\delta$ equal to the least distance of a pair, truncated at one,
+and use $\delta=1$ for a single site. If $\delta<1$ we may create
+a coincidence by displacing one site through distance $\delta$.
+For $f\in\Sch^0_n$ and integers $N,l\ge0$, Taylor's formula and the
+decay seminorms give
+\begin{align*}
+ |f(x)| &\le
+  \delta^{2N}\sum_{j=0}^{2N}\sup_y\norm{\diff^j f(y)}_{\rm op},\\
+ (1+\norm{x})^{2(l+N)}|f(x)| &\le
+  2^{2(l+N)}\max_{j\le 2(l+N)}\ \sup_y\norm{y}^j|f(y)|.
+\end{align*}
+The first bound also holds at $\delta=1$ by the zeroth term.
+Take the geometric mean. This step is close to
+\cite[(A.2)--(A.3)]{bfm}. At fixed order any polynomial bound
+from the preceding argument now gives absolute integrability of
+$A_i f$ and continuity in the flat topology by taking $l>4n$.
+
+The integral agrees with $S_i$ on compact tests inside the charts.
+Extend their difference by Hahn--Banach to a distribution on the
+whole Schwartz space. A finite cover and localization on compact
+supports place its support in $\Delta_n$. On compact flat tests
+it vanishes by the flat-support theorem for distributions. Multiplying
+a general flat test by expanding smooth cutoffs approximates it
+in the Schwartz topology and preserves flatness. Consequently
+\begin{equation}\label{eq:fullreal}
+                  S_i(f)=\int A_i(x)f(x)\,\diff x
+                       \quad(f\in\Sch^0_n).
+\end{equation}
+This argument eliminates any dependence on the chosen extension.
+Real analyticity, also contained in the formal full density theorem,
+is justified in Section~\ref{s:newton} without a factorial assumption.
+\formal{\lean{FlatDetermination}{Moderate.recover}, \lean{FullDensity}{E2.full_density},
+\lean{FullDensity}{FullDensity.integrable}.}
+
+For (iv) take $N=nb$, $l=8n$, $s=2(8+b)$. Since
+$2N+1\le 2^{ns}$ and $2(l+N)=ns$, the preceding bounds imply
+\[
+ (1+\norm{x})^{l+N}|f(x)|\le
+                2 (2^s)^n P_{ns}(f)\delta^N .
+\]
+After multiplication by \eqref{eq:noncoincident} the remaining
+decay $(1+\norm{x})^{-8n}$ is bounded by the product majorant
+of Section~\ref{s:local}. Thus, using $n^n\le \ee^n n!$, the
+slightly enlarged constant in the formal estimate gives
+\begin{equation}\label{eq:back}
+ |S_i(f)|\le 2\left[D_0(5\ee)^a\, 2^s\pi^4\right]^n
+                         (n!)^a P_{ns}(f).
+\end{equation}
+The power $a$ pays for the cost in the length. The collision exponent
+$b$ determines the seminorm order. Conversion back to \eqref{eq:Q}
+proves (i), finishing Theorem~\ref{thm:uniform}.
+\formal{\lean{UniformFlatTests}{uniform_cost}, \lean{DensityEstimate}{Estimate.arity_integral},
+\lean{DensityEstimate}{DensityGrowth.linear}.}
+
+One can alternatively fix a countable dense set of admissible real
+targets at each length. On that set the same bound for normalized
+packet squares at arbitrarily small prescribed radii gives
+\eqref{eq:diagonal} by passage to the limit and continuity. Conversely
+\eqref{eq:packet} gives it at every scale. The mesh formulation in
+Section~\ref{s:levels} avoids an arbitrary choice of dense set.
+\formal{\lean{DiagonalEquivalence}{diagonal_original_iff},
+\lean{ReadingGrowth}{frequent_readings_iff}, \lean{IntegerGrowth}{integer_growth_iff}.}

@@ -1,0 +1,208 @@
+\section{Equivalent starting data and the role of reality}\label{s:cores}
+
+The flat space is natural for the correspondence. In applications
+one may be given only ordinary functions off the diagonals, or only
+functionals on compact tests away from collisions. We now give two
+equivalent formulations of the quantitative input. They will also
+allow a direct comparison with the development in~\cite{multi}.
+
+We use \emph{kinematics} for the Wightman assumptions with the
+clustering condition omitted. At several points below we need the
+following version of Sections~\ref{s:positive}--\ref{s:range}.
+For basic data the Laplace bound is equivalent to the existence of
+a unique fully paired family satisfying kinematics. The factorial
+hypothesis suffices and also gives \eqref{eq:out}. In any such full
+pairing the cluster conditions are equivalent. Indeed the proof of
+positivity uses no clustering, and the estimates for clustering are
+needed only to pass between the two cluster conditions. In
+particular, the empty state can be distinguished even when invariant
+vectors other than its scalar multiples exist.
+\formal{\lean{BasicBoundary}{Basic.laplace_iff},
+\lean{BasicBoundary}{tensor_os_basic},
+\lean{BasicBoundary}{FullBoundary.cluster_iff}.}
+
+\subsection{Point functions}
+
+Suppose first that $A_i$ are continuous on $\Dist_n$. Require the
+unit, the pointwise forms of E1 and E3, and a bound
+\begin{equation}\label{eq:moderate}
+ |A_i(x)|\le C_i\big((1+\norm{x})/\delta\big)^{N_i}
+ \quad(0<\delta\le1,\ \norm{x_j-x_k}\ge\delta\text{ for }j\ne k).
+\end{equation}
+The constants here may depend on the entire word. In place of E2
+require positive semidefiniteness of the kernel
+\[
+ ((i,x),(j,y))\longmapsto
+     \epsilon_i A_{i^\vee j}(\theta x^\vee,y)
+\]
+on all strictly positive ordered configurations, including the empty
+one. Words of unequal length are paired exactly as in \eqref{eq:gram}.
+
+\begin{proposition}[Point formulation]\label{prop:points}
+These hypotheses are equivalent to the existence of a unique basic
+hierarchy with full density $A$. In particular the functions are
+real analytic on $\Dist_n$. If \eqref{eq:moderate} is replaced by
+\eqref{eq:noncoincident} uniformly on each finite set of species,
+the corresponding assertion includes \eqref{eq:fac}.
+\end{proposition}
+
+\begin{proof}
+Apply the integrable majorant of Section~\ref{s:factorial} at each
+fixed word. It licenses integration on every flat test. The change of
+variables in the symmetry identities preserves measure. For E2,
+form the Hilbert space of the positive point kernel. Its canonical
+vectors vary continuously by the four-entry formula for the norm
+of a difference. On a compact ordered support we can integrate those
+vectors against the test. Scalar products of the integrals are the
+packet entries by Fubini. Pass to noncompact packets by the cutoffs
+of Section~\ref{s:hilbert}. Now the basic construction gives analytic
+densities. Equality on all compact tests in $\Dist_n$ identifies them
+with $A_i$ by continuity. This also proves uniqueness.
+
+Conversely the basic construction gives the fixed-word estimate and
+the pointwise identities, and normalized bumps give the positive
+point matrices. The last assertion follows from
+Theorem~\ref{thm:uniform}.
+\end{proof}
+\formal{\lean{PointPackets}{smeared_inner}, \lean{PointCriterion}{positive_iff},
+\lean{PointExtension}{basic_iff}, \lean{PointBoundary}{extension_iff},
+\lean{PointBoundary}{reconstruct}, \lean{PointBoundary}{cluster_iff}.}
+
+\subsection{A compact core and a smaller positivity test}
+
+Now take complex linear maps $P_i$ on $\Test_n^\circ=C_c^\infty(\Dist_n)$,
+with compact support contained in the open set. Identify tests with
+their extensions by zero. Assume the unit, E1 and E3 on this space.
+Use the convention $\Test_0^\circ=\C$. No continuity of $P_i$ is
+postulated. Replace \eqref{eq:fac} by the following bound on joint
+tests, called the \emph{shell bound}. For every finite species set
+choose $D>0$ and $a,b\in\N$ such that at positive lengths
+\begin{equation}\label{eq:shell}
+ \abs{P_i(f)}\le (D n^a)^n
+       \left(\frac{1+R}{\delta}\right)^{bn}\norm{f}_1 .
+\end{equation}
+This is required whenever $R\ge0$, $0<\delta\le1$ and the points where
+$f$ is nonzero have sup norm at most $R$ and pairwise sup distances
+at least $\delta$.
+
+A \emph{chain} is the empty unit or a word with a product of real
+smooth compact tests supported in successively ordered, separated
+positive time slabs. Write $K_P$ for \eqref{eq:gram} on such chains,
+with $P$ replacing $S$. Let $Q_P$ be the associated quadratic form
+on their complex linear combinations. Require $Q_P(c)\in[0,\infty)$
+for every finite combination. Thus a one-site factor can always be
+chosen real. Restricting the coefficients of a superposition to real
+numbers would change this test.
+
+\begin{theorem}[Compact formulation]\label{thm:core}
+These assumptions are equivalent to existence of a unique extension
+of $P$ to basic data satisfying \eqref{eq:fac}. The physical partner
+is unique, satisfies kinematics and obeys \eqref{eq:out}.
+\end{theorem}
+
+\begin{proof}
+First obtain continuity at a fixed word. At each $x\in\Dist_n$
+put $\delta(x)=\min(1,\min_{j<k}\norm{x_j-x_k})$, taking one when
+there is no pair. Choose a ball of radius less than $\delta(x)/4$.
+Throughout this ball $1+\norm{y}$ and $\delta(y)$ are comparable
+to their values at $x$, with absolute comparison constants.
+Consequently on tests supported there \eqref{eq:shell} is bounded
+by the integral of
+\[
+  C_i \big((1+\norm{y})/\delta(y)\big)^{N_i}\abs{f(y)} .
+\]
+Flatness and Schwartz decay give an integrable bound as in
+Section~\ref{s:factorial}. To patch the local estimates use smooth
+cutoffs $0\le h\le1$ subordinate to finitely many such balls covering
+the support. Split off $hf$ and continue with $(1-h)f$. The sum of
+the absolute values of the pieces is $\abs f$ pointwise. This avoids
+any factor depending on the size of the cover.
+
+Extend the continuous functional to joint Schwartz space by
+Hahn--Banach and restrict it to $\Sch^0_n$. Density of
+$\Test_n^\circ$ there gives uniqueness of the restriction and
+transfers E1 and E3. A choice of contact terms for the ambient
+extension is immaterial.
+\formal{\lean{CoreExtension}{Bound.dominated}, \lean{CoreExtension}{extend_form},
+\lean{CoreExtension}{extend_data}.}
+
+To prove E2, take a continuous functional annihilating the span of
+the real products in the positive chamber. Split each complex factor
+into real and imaginary parts. On a sufficiently small product
+neighborhood localize the site variables by separate compact
+cutoffs equal to one on a smaller rectangle. The resulting functional
+on joint Schwartz space vanishes on all products and hence vanishes
+by product determination. A finite cover and then truncation give
+vanishing on every packet. Separation in the Schwartz topology now
+gives density of the span. The finite Gram inequalities pass to the
+limit by continuity, also when two lengths differ.
+\formal{\lean{SlabDensity}{approximate}, \lean{SlabPositivity}{joint},
+\lean{SlabPositivity}{positive_iff}.}
+
+This yields basic data. For a continuous density,
+\eqref{eq:shell} and \eqref{eq:noncoincident} are equivalent with
+a possible change of constants. Integrate in one direction. In
+the other, concentrate unit bumps at the configuration, increasing
+$R$ and decreasing $\delta$ slightly to accommodate their supports.
+Apply Theorem~\ref{thm:uniform}. The quantitative conclusion requires
+this uniform step beyond the fixed-word extension.
+\end{proof}
+\formal{\lean{ShellBounds}{shell_growth_iff}, \lean{CoreReconstruction}{extension_iff},
+\lean{CoreReconstruction}{reconstruct}, \lean{CoreReconstruction}{reconstruct_clustered}.}
+
+A related extension argument appears in Bhattacharjee et
+al.~\cite[Theorem~299]{bblr}. Their condition (Gs) controls
+separated products using sup norms in a box, in a setting of
+approximating data. Their proof extends to joint flat tests and
+passes positivity to the limit. Here each joint compact test is
+already an input and the estimate is in $L^1$. On products supported
+in a box of side $L$ one has $\norm{\bigotimes f_j}_1\le
+L^{4n}\prod_j\norm{f_j}_\infty$. The converse implication for the
+two hypotheses would require an additional argument.
+
+\subsection{A positive representative}
+
+Suppose we keep the compact assumptions except that positivity means
+only $\re Q_P(c)\ge0$. Define
+\[
+ P_i^*(f)=\epsilon_i\overline{P_i(\overline{f\circ\theta})},
+ \qquad P^+=\tfrac12(P+P^*).
+\]
+
+\begin{proposition}\label{prop:part}
+$P^+$ satisfies Theorem~\ref{thm:core}. It is the unique data set
+satisfying that theorem with the same readings
+\begin{equation}\label{eq:interference}
+ \re Q_P(\varnothing+za),\qquad z\in\{1,-1,\mi,-\mi\}
+\end{equation}
+for every chain $a$. Moreover $P^+=P$ exactly when $Q_P$ is positive
+in the full complex sense.
+\end{proposition}
+
+\begin{proof}
+The adjoint is an involution. Conjugate rotations by $\theta$ and
+move the diagonal signs through their entries. This gives covariance
+of the adjoint. Translation, symmetry and the bound are preserved
+as well. Swapping the two blocks by E3 gives
+$K_{P^*}(a,b)=\overline{K_P(b,a)}$, whence $Q_{P^+}=\re Q_P$.
+If $Q_P$ was positive, its extension satisfies \eqref{eq:reality}.
+This proves the fixed point assertion.
+
+Subtract opposite readings in \eqref{eq:interference}. For the
+Hermitian form they recover both parts of the vacuum entry. Thus
+any two candidates agree on real products supported in strictly
+positive ordered slabs. Concentrate at every such point. Their
+continuous densities agree there and hence on all of $\Dist_n$ by
+translations, rotations and permutations. This gives the claimed
+uniqueness on the whole compact domain.
+\end{proof}
+\formal{\lean{AdjointGram}{gram_part}, \lean{CoreProjection}{Weak.part},
+\lean{CoreProjection}{Weak.fixed_iff}, \lean{QuadraticRecovery}{unique_part},
+\lean{ProjectedReconstruction}{Weak.reconstruct}.}
+
+The implication from positivity to reflection invariance by
+polarization has a general precedent in the theory of reflection
+positive doubles~\cite[Propositions II.8 and II.11]{jj}.
+Here the determination of the joint functionals from a restricted
+family of experiments is also needed. Section~\ref{s:multi} gives a
+strict example for the real-part condition.

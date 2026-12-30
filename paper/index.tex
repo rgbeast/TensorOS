@@ -1,0 +1,41 @@
+\clearpage
+\hypertarget{sources}{}
+\pdfbookmark[1]{Lean source index}{idx}
+\section*{Lean source index}
+\noindent
+The identifiers in the text link here. The last column returns to the
+first use. Names are printed as declared, omitting enclosing namespaces.
+Look in \code{TensorOS/} for the indicated \code{.lean} file, in
+\code{comparison/} for modules beginning with \code{Scalar}, and in
+\code{applications/} for modules beginning with \code{PC141}.
+The comparison with Aperanton is in \code{audit/aperanton/}
+(modules beginning with \code{All}, \code{GNS} or \code{Lift}, plus
+\code{Composition}, \code{Comparison}, \code{Exclusion},
+\code{ChannelCost} and \code{ArityCost}).
+The companion \code{paper/map.md} links to individual lines.
+\par\smallskip
+\begingroup
+% The 2025 longtable output routine uses infinitely shrinkable foot
+% glue, which interferes with page splitting for the mark mechanism.
+% This table only needs stretchable glue after an intermediate foot.
+\makeatletter
+\patchcmd{\LT@output}{\copy\LT@foot\vss}{\copy\LT@foot\vfil}{}{}
+\patchcmd{\LT@output}{\copy\LT@foot\vss}{\copy\LT@foot\vfil}{}{}
+\makeatother
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\renewcommand{\arraystretch}{1.0}
+\fontsize{9.8}{11.55}\selectfont
+\begin{longtable}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\sffamily\bfseries Declaration & \sffamily\bfseries Module & \sffamily\bfseries Line &
+\sffamily\bfseries Page\\\midrule
+\endfirsthead
+\toprule
+\sffamily\bfseries Declaration & \sffamily\bfseries Module & \sffamily\bfseries Line &
+\sffamily\bfseries Page\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{declarations.tex}
+\end{longtable}
+\endgroup

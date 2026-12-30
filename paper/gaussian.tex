@@ -1,0 +1,182 @@
+\section{A sharp comparison of growth hypotheses}\label{s:gaussian}
+
+We next quantify a difference between \eqref{eq:shell} and a bound
+used in multichannel reconstruction~\cite{multi}. Give each component
+label $a$ a constant $C_a\ge1$ and an integer $h_a\ge0$. At every
+positive length impose
+\begin{equation}\label{eq:channel}
+ \abs{M_a(f)}\le
+ \Big(\prod_j C_{a_j}\Big)(n!)^2
+ \Big(1+\delta^{-\sum_j h_{a_j}}\Big)\norm{f}_1 .
+\end{equation}
+Here $a$ on the left denotes a whole word. Use arbitrary $\delta>0$
+and compact tests with pairwise \emph{Euclidean} distances at least
+$\delta$ wherever the test is nonzero. There is no radius cost.
+This gives \eqref{eq:shell} on each finite alphabet by taking maxima
+and using $n!\le n^n$.
+
+The form of \eqref{eq:channel} is preserved under any fixed finite
+complex linear combination at each site. Sum absolute coefficients
+times the input constants. Take the largest exponent on each list.
+For $\delta\le1$ this change of exponents can only increase the
+bound, and for $\delta>1$ one may absorb a factor two at each site.
+This also gives equivalence under the change of coordinates in
+Theorem~\ref{thm:cart}.
+\formal{\lean{ChannelMixing}{Channels}, \lean{ChannelMixing}{Channels.mix},
+\lean{CartesianDecoder}{channels_iff}.}
+
+\subsection{The examples and the exact costs}
+
+Write $|z|_2$ for Euclidean length. On pairwise distinct points set
+\begin{equation}\label{eq:wickexample}
+ C_{jk}=|x_j-x_k|_2^{-2}\quad(j\ne k),\qquad
+ W(x)=\sum_{\pi}\prod_{\{j,k\}\in\pi} C_{jk},\qquad
+ G_{p,n}(x)=W(x)^p .
+\end{equation}
+Sum over perfect matchings, with $W=1$ for the empty configuration
+and $W=0$ for odd length. Take $p\in\N$, using $G_{0,n}=1$.
+These formulas are motivated by the Gaussian moment formula
+of Isserlis~\cite{isserlis}. The power is outside the matching sum,
+as for a product of $p$ independent copies at each site. This
+distinction from a Wick power of a single field matters for the
+count of contractions. We work directly with \eqref{eq:wickexample}
+and do not multiply distributions on coincidence sets.
+
+\begin{theorem}[Sharp exponents]\label{thm:sharp}
+Integration against $G_{p,n}$ gives Euclidean data $S^{(p)}$ with
+clustering and \eqref{eq:fac} for every $p$. The Wightman partner
+exists, is unique and satisfies \eqref{eq:out}. For $p>0$ it has no
+positive energy gap. For integers $b\ge1$, $q,e\ge0$ consider the
+following estimate, with the same tests and distances as in
+\eqref{eq:channel} and one $C\ge1$:
+\begin{equation}\label{eq:orders}
+ \abs{S^{(p)}_n(f)}^b\le C^n(n!)^q
+                 (1+\delta^{-ne})\norm f_1^b .
+\end{equation}
+It holds if and only if
+\[
+                    pb\le4q \qquad\text{and}\qquad pb\le e .
+\]
+In particular \eqref{eq:channel} holds precisely for $p\le8$.
+\end{theorem}
+\formal{\lean{MasslessFields}{euclidean}, \lean{MasslessFields}{original},
+\lean{MasslessFields}{wightman}, \lean{MasslessGap}{gapless},
+\lean{MasslessShell}{sharp}, \lean{MasslessShell}{channel_iff}.}
+
+\subsection{Positivity at points}
+
+For $z=(t,z_1,z_2,z_3)$ with $t>0$ put $b_\pm=t\pm\mi z_1$.
+For $u,v\in\R^2$ and $Ju=(-u_2,u_1)$ define
+\[
+ L_z(u,v)=\exp\big(-b_-|u|_2^2-b_+|v|_2^2
+          +2\mi(z_2u+z_3Ju)\cdot v\big).
+\]
+First integrate in $v$. The result is
+$(\pi/b_+)\exp(-|z|_2^2|u|_2^2/b_+)$. Both Gaussian integrations
+are convergent, and therefore
+\[
+ \int_{\R^2}\int_{\R^2} L_z(u,v)\,\diff v\,\diff u=\pi^2|z|_2^{-2}.
+\]
+Since $L_{y-\theta x}=\overline{L_x}L_y$, the reflected covariance
+is positive semidefinite on the positive half-space. For a more
+general result on powers of distance see~\cite[Proposition~6.1]{no}.
+\formal{\lean{MasslessSpinor}{evaluate}, \lean{MasslessReflection}{reflected_positive}.}
+
+For the passage to moments one needs only positivity of the cross
+kernel. To see this, set $C_{jj}=0$ for the finite algebraic
+calculation and use
+\[
+ W(x)=\lim_{t\downarrow0} t^{-n}
+ \sum_{m\in\{0,1\}^n}(-1)^{n-\sum m_j}
+ \exp\Big(\tfrac12 t^2\sum_{jk}m_jm_k C_{jk}\Big).
+\]
+A monomial missing any site cancels by toggling its bit. Thus all
+terms of degree below $n$ in $t$ cancel. At degree $n=2l$ each site
+occurs once and the $2^l l!$ descriptions of a matching exactly
+cancel the denominator. At odd degree the coefficient is zero.
+The remaining Taylor terms tend to zero after division.
+
+On a reflected pair of configurations the exponential factors into
+a factor for each side and the exponential of the cross form
+$t^2\sum_{jk}m_jm'_k C(\theta x_j,y_k)$. The latter form is a
+positive kernel on configurations equipped with masks. Its entrywise
+exponential is positive by the Schur product argument. Summing with
+the two signed factors is a congruence, valid across different
+lengths. Positivity survives the limit and the entrywise $p$th power.
+This proves the point condition without a finite variance for an
+unsmeared field. For related Gaussian positivity arguments
+see~\cite[Proposition III.3]{jjm} and~\cite{douglas}.
+\formal{\lean{WickPairings}{pairing_sum}, \lean{WickLimit}{stencil_limit},
+\lean{WickBlocks}{block_stencil}, \lean{WickPositive}{exp},
+\lean{WickTransfer}{blocks_positive}, \lean{MasslessWords}{positive}.}
+
+\subsection{Packing and the upper estimate}
+
+Assume Euclidean separation $\delta$. Sup distances are then at
+least $\delta/2$. In a sup ball of radius $d\ge\delta/2$ divide the
+coordinate intervals into half-open cells of width $\delta/2$,
+including the far endpoints in an extra cell if necessary. There
+are at most $(6d/\delta)^4$ possible cells, each containing at most
+one point. In increasing order of sup distance from $x_j$, the
+$k$th other point contributes at most $36\delta^{-2} k^{-1/2}$.
+Thus
+\[
+             \sum_{l\ne j} C_{jl}\le72\delta^{-2}\sqrt n .
+\]
+For $n=2l$ bound the quadratic form in the mask formula by $n$ times
+the row bound. There are $2^n$ masks, and $n^l/l!\le\ee^n$.
+Consequently $W(x)\le(144\ee)^n n^{n/4}\delta^{-n}$.
+Using $n^n\le\ee^n n!$ gives
+\[
+ |G_{p,n}(x)|^b\le C^n (n!)^q(1+\delta^{-ne})
+\]
+whenever the two inequalities in Theorem~\ref{thm:sharp} hold.
+For $\delta>1$ use $\delta^{-npb}\le1$. The odd and constant
+cases follow directly.
+\formal{\lean{MasslessPacking}{row_bound}, \lean{MasslessUpper}{upper},
+\lean{MasslessOrders}{sufficient}.}
+
+This bound also implies \eqref{eq:noncoincident} for each $p$ by
+choosing $b=1$ and sufficiently large $q,e$. The functions are
+continuous off the diagonals and have the required symmetries.
+Proposition~\ref{prop:points} therefore gives the flat hierarchy
+with factorial growth. When two ordered blocks separate by a spatial
+translation, every contraction joining the blocks tends to zero.
+The surviving terms multiply, giving the mixed point cluster limit
+and hence E4 by the cluster criterion. For $p>0$ the one-site mean
+is zero. The reflected two-point value at initial height $t>0$ and
+additional shift $s$ is $(2t+s)^{-2p}$. Its decay is incompatible
+with any positive exponential bound on the centered space.
+\formal{\lean{WickBlocks}{independent}, \lean{MasslessCluster}{cluster},
+\lean{MasslessGap}{two_value}, \lean{MasslessGap}{no_step}.}
+
+\subsection{Lower estimates}
+
+For a continuous density, the compact estimate with factor
+$L(\delta)$ multiplying $\norm f_1^b$ is equivalent to the point
+bound with the very same factor, provided $L$ is nonnegative and
+continuous for $\delta>0$. For the nontrivial direction use normalized
+bumps with separation $\rho<\delta$ at the prescribed point, then
+let $\rho$ increase to $\delta$. This detail avoids losing the
+endpoint. Apply it to \eqref{eq:orders}.
+
+Two sites at distance $\delta\downarrow0$ force
+$\delta^{-2pb}\le C^2 2^q(1+\delta^{-2e})$, so $pb\le e$.
+For the other inequality take the integer box of side $8r$ with
+$n=(8r)^4=2l$ sites, $r$ a positive integer. It has separation one.
+Each covariance is at least $d=(4(8r)^2)^{-1}$ off the diagonal.
+Hence
+\[
+ W(x)\ge \frac{(2l)!}{2^l l!}d^l\ge(ld/2)^l\ge r^n.
+\]
+The proposed bound would give $r^{pb}\le2C(8r)^{4q}$ for all
+$r$, forcing $pb\le4q$. This finishes the proof.
+\formal{\lean{ExactShell}{sharp_iff}, \lean{MasslessLattice}{dense_grid},
+\lean{MasslessLattice}{factorial_obstruction}, \lean{MasslessOrders}{necessary}.}
+
+The number eight is a feature of the exponent two on $n!$ in
+\eqref{eq:channel}. In particular, examples beyond this threshold
+are still reconstructed by the quantitative theorem. They also
+obstruct attempts to enforce \eqref{eq:channel} by enlarging the
+set of labels and then reading out the scalar by a fixed finite
+linear combination.

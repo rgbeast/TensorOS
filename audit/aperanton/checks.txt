@@ -1,0 +1,39 @@
+Revision ecfd02bb316d5c9abec0ad3da2c6ea2a5952bf52b9373dbe080f7411e0563957
+Lean eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+'AperantonAudit.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AperantonAudit.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AperantonAudit.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AperantonAudit.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AperantonAudit.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AperantonAudit.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelOSReconstruction4D.global_so13_tensor_tube_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelOSReconstruction4D.boundaryDist_tensor_lorentz_of_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelOSReconstruction4D.mcGNSPoincare_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelContinuumDischarges4D.boundedIm_tensor_lorentz_of_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelWightmanAndEMT4D.boundaryDistOfTubeMixed_zero_and_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mc_cone_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mc_coneDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcWordSys_tubeHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcTubeKernel_bridge_and_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel_hasBoundedImTubePolyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemTubeKernel_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcSystemBoundaryDist_borchersPosDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.exists_mcSystemGNS_isometry_to_OSHilbertC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_tube_wick_so4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.pseudo_stress_curv_wick_so4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_tube_lorentz_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_boundary_lorentz_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.boundaryDist_all_slots_basis_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mcLorentzAlg_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.basis_locality_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperanton.MultiChannelGlaserBoostAndOPE4D.mc_boundaryDist_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client modules 1, safe declarations 10, theorem declarations 7
+No client axioms, unsafe or partial declarations
+Additional external dependencies selected for replay 3332
+All direct dependencies present in the base or the replay set
+Checking transitive dependencies
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+TensorOS kernel replay passed

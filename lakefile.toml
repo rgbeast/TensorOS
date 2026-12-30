@@ -1,0 +1,11 @@
+name = "tensorOS"
+version = "0.1.0"
+defaultTargets = ["TensorOS"]
+
+[[require]]
+name = "tensorWightman"
+git = "https://github.com/rgbeast/TensorWightman.git"
+rev = "29dc10e95a256338594ace80c7468d945cf5fea1"
+
+[[lean_lib]]
+name = "TensorOS"

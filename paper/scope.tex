@@ -1,0 +1,216 @@
+\section{Formal comparison and limits of the result}\label{s:scope}
+
+\subsection{An interface check on scalar statements}
+
+Set $\mathcal A$ to a singleton and the rank to zero. The polarization
+sum reduces to one term, and $p_i=\epsilon_i=1$. This gives a
+substantial test of the reconstruction, since one can compare the
+result against the actual propositions in the independently developed
+\emph{OSReconstruction}~\cite{oslean}. We instantiate those propositions
+in three spatial dimensions. Table~\ref{tab:production} uses the names
+in its production specification.
+
+\begin{table}[ht]
+\centering\small\renewcommand{\arraystretch}{1.2}
+\caption{Scalar results, with $S$ a scalar OS record and $R$ a candidate
+reverse constructor. The namespace on the left is
+\code{OSReconstruction}.}\label{tab:production}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textsf{Proposition or record}&\textsf{Result of the specialization}\\
+\midrule
+\code{EToRStatement 3} & Forward existence. Uniqueness is also proved separately.\\
+\code{EToROSIIStatement 3} & Forward existence, quantitative bound and uniqueness.\\
+\code{RToEStatement 3 R} & Equivalent to equality of $R$ with the constructor from Section~\ref{s:reverse}.\\
+\code{OSIIOriginalLinearGrowthCondition 3 S} & Inhabited exactly under normalization and the uniform packet test.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The scalar flat test spaces agree directly. Several remaining issues
+require proofs. The upstream bare OS record does not impose the
+length-zero value, which its growth record supplies. The reflected
+blocks use different permutations. Repeated arities in a finite
+packet sum have to be combined into a single Borchers sequence.
+The jets and Euclidean weights in $Q_m$ must be matched after
+flattening the indices. For the Wightman side we use the record
+and boundary comparisons of~\cite{tw}. With these conversions,
+Corollary~\ref{cor:coherent} also tests the existence of a Wightman
+record in the upstream Wick relation. Although general witnesses
+are unconstrained at some points outside their tube, determination
+on the ordered region suffices for equality of the Euclidean
+functionals satisfying the axioms.
+\formal{\lean{ScalarProduction}{scalar_production},
+\lean{ScalarProduction}{scalar_production_unique},
+\lean{ScalarProduction}{scalar_production_os_ii},
+\lean{ScalarProduction}{scalar_production_reverse},
+\lean{ScalarProduction}{scalar_production_constructor_iff},
+\lean{ScalarProduction}{scalar_production_samples_iff},
+\lean{ScalarProduction}{scalar_production_mesh_iff}.}
+
+A separate audit specification in~\cite{oslean} fixes its own reverse
+constructor by choosing a continuation to the entire permuted
+extended tube, allowing a common complex translation. This choice
+has fallback values. We reduce the fixed reverse assertion to equality
+of the two constructors on all inputs. Establishing this identity
+independently remains open here. The Euclidean charts used for
+\eqref{eq:pair} cover what is needed for the integrals. They do not
+by themselves prove that an extension to that entire complex domain
+has been selected.
+\formal{\lean{ScalarReverse}{fixed_reverse_iff}.}
+
+\subsection{Other theorem statements in Lean}
+
+A four-dimensional scalar development~\cite{deg} also treats the
+1975 reconstruction problem. Its displayed growth test quantifies over
+product tests belonging to the subspace of functions with vanishing jets
+and uses a sum of seminorms. In \eqref{eq:fac} a test may have arbitrary
+joint dependence. We have not proved a quantitative equivalence between
+these hypotheses. The same repository contains a result on mixed
+spinor continuation. There is also a formalization of the Euclidean
+free boson and Glimm--Jaffe axioms~\cite{douglas}.
+
+The Wilson problem of~\cite{as} has scalar joint tests flat at
+collisions, a factorial bound with arity-linear order and positivity on
+finite sequences. A component cluster condition uses spatial rays.
+The same project includes a reconstruction via a bounded Euclidean
+field form. The scalar results in~\cite{multi} on density of separated
+products and determination on flat tests refer to this Wilson
+formulation. They are relevant precedents for
+Section~\ref{s:cores}. The time-axis gap criterion there uses all
+integer lags for separated products and gives an OS semigroup bound.
+Our one-step version also tests mixed words and gives a sharp
+equivalence on the reconstruction range. We have not formalized a
+conversion of the Wilson records.
+
+There are several distinct density statements in~\cite{multi}.
+A scalar unitary theorem takes density of a family of OS vectors as
+a hypothesis. For multiple channels there are separate density
+theorems for Euclidean Wick chains in $O$ and for physical packets
+in $G$. In Theorem~\ref{thm:square} we need density of the
+\emph{images of physical packets in $O$}. Our proof derives this
+statement for the native prescription. Likewise the general tube
+covariance theorem of~\cite{multi} assumes holomorphy and a law on
+Wick overlaps. In the actual system construction these ingredients
+are supplied by earlier steps. Reading only the generic theorem
+would understate the earlier result.
+
+\subsection{Proof checking}
+
+The project uses Lean 4.35.0~\cite{lean}, Mathlib~\cite{mathlib}
+and TensorWightman v1.0.0~\cite{tw}. The supplied verifier separates
+the core library from the optional scalar comparisons and the
+PC-141 application. The scalar comparison checks hashes of 54 source
+files, including dependencies of the interfaces. The pinned
+specification was written for Lean 4.35.0-rc4. Three proof-only
+adjustments in a private copy of a supporting file suffice for
+stable Lean. The specification and conversion statements are unchanged.
+Neither direction of the scalar reconstruction theorem is imported
+as a proof of the tensor theorem.
+
+For~\cite{multi} we first checked an independent composition client
+in isolation, selecting proof text from 91 modules, with restricted
+imports and namespace openings. In two files the generated headers
+restore a private simplification lemma from the source. The source
+ranges, replacement headers, hashes and replay roots are recorded in
+\code{audit/aperanton/}. A second check compiles and replays the
+cross-project proofs with both libraries present. This checks the
+selected declarations in the stated environment. The surrounding
+Yang--Mills results and an unmodified build of the entire external
+repository are outside the check. A GitHub public push on 18 December
+2026 includes a matching tree for all 550 files of the original
+import closure. This predates the first local TensorOS pilot on
+29 December. The audit preserves the event identifiers and
+distinguishes push evidence from commit timestamps.
+
+We also traced the dependencies of the six composition theorems
+individually, following all constants in types and proofs. Each
+reaches all twelve of the selected modules missing from a public ZIP
+of 13 December. The general tube covariance lemma for a given family
+reaches none of the twelve. A separate replay covers all 4,576 safe
+declarations of the selection and composition client, including
+generated lemmas. Eight partial recursion helpers produced by the
+compiler lie outside the dependency closure of these declarations.
+
+The verifier checks dependencies, compiles the modules, reports named
+axioms and replays safe declarations with Lean's kernel, including
+the additional dependencies selected by the proof terms. The
+transitive axiom check permits only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. Replay uses a prepared
+Mathlib environment. The verification reports give separate counts
+for each scope and include generated lemmas. The Lean proof concerns
+the formal statements. Establishing that those statements capture
+the intended physics and checking the exposition remain matters for
+mathematical review.
+
+\subsection{Reproducing the claims}
+
+The rows of Table~\ref{tab:replay} distinguish three uses of a
+formal library. A theorem can be proved within TensorOS, checked
+against a second project's statement, or compared with a second
+proof of a related theorem. A successful check in one row need not
+answer the questions in the others.
+
+\begin{table}[ht]
+\centering\small
+\caption{Kernel replay by scope. The middle columns count declarations
+in the modules chosen for checking, including generated lemmas. The
+last column counts additional declarations outside the trusted base
+needed by their types and proofs. Rows overlap.}\label{tab:replay}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+\textsf{Scope} & \textsf{Modules} & \textsf{Safe} & \textsf{Theorems} & \textsf{Additional}\\
+\midrule
+TensorOS alone & \coreCounts\\
+With scalar comparisons & \scalarCounts\\
+With scalar comparisons and PC-141 & \fullCounts\\
+\midrule
+Aperanton composition client & \externalCounts\\
+Comparison of the two constructions & \jointCounts\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\lead{TensorOS alone}
+For a direct check of the integer criterion, start with
+Theorem~\ref{thm:levels}. The two statements about boundedness
+and divergence are in \code{GrowthScores.lean}. The first row
+includes both proofs. It uses TensorWightman and requires neither
+of the other reconstruction projects.
+\formal{\lean{GrowthScores}{bounded_scores_iff}, \lean{GrowthScores}{growth_failure_iff}.}
+
+\lead{Scalar specialization}
+The second row adds the checks in Table~\ref{tab:production}.
+For example, the mesh criterion specializes to existence of the
+growth record in the scalar specification. This tests the choice of
+seminorms and the placement of the quantifiers on arity. The third
+row adds the conditional application in Section~\ref{s:hilbert}.
+\formal{\lean{ScalarProduction}{scalar_production_mesh_iff}, \lean{PC141OS}{variational_bound}.}
+
+\lead{Independent proof and comparison}
+The fourth row checks what the earlier multichannel argument proves
+on its own. Its additional declarations all come from the selected
+sources of~\cite{multi}. The fifth checks our comparison with both
+libraries present. For example, the isometry in the fourth row is
+supplemented in the fifth by surjectivity for the prescribed map on
+packets. The additional replay of the entire safe selection described
+above is separate from both rows.
+\formal{\lean{Composition}{realization}, \lean{GNSUnitary}{onto}.}
+
+The first three reports are in \code{verification/}. The remaining
+reports and the inventory by theorem are in \code{audit/aperanton/}.
+The source index gives the declaration lines for this revision.
+
+\lead{Scope}
+The result concerns Hermitian bosonic tensor powers in four dimensions,
+with no additional gauge, spinorial or graded structure. The use of
+flat test spaces deliberately discards contact terms. An exact range
+criterion does not construct a new interacting model. In particular,
+neither an arity-uniform estimate for every reconstructed theory nor a
+finite-resolution decision procedure is asserted.
+
+\lead{Disclosure}
+OpenAI Codex assisted with the mathematical development, implementation,
+literature search, checking and drafting. The accompanying audit
+records checks within this project. External peer review and a claim
+of priority are outside its scope.
