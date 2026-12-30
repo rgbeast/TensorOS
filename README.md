@@ -260,7 +260,7 @@ See [NOTICE](NOTICE) for attribution and changes to upstream sources.
 ## Citation and licenses
 
 Grigory I. Rubtsov (2026), [*Tensor Osterwalder–Schrader reconstruction
-and a criterion for factorial growth*](paper.pdf), TensorOS v0.1.0.
+and a criterion for factorial growth*](paper.pdf), [TensorOS v0.1.0](https://github.com/rgbeast/TensorOS/releases/tag/v0.1.0).
 Please cite the preprint and identify the software version used.
 [CITATION.cff](CITATION.cff) contains both records. The [work log](log.md)
 describes the development, the role of OpenAI Codex and the checks.

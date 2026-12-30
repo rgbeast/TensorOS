@@ -15,6 +15,10 @@ abstract: >-
   Schwinger functions to Wightman distributions, characterize factorial
   growth by reflected packet measurements, and compare reconstructions on
   common multichannel data.
+repository-code: "https://github.com/rgbeast/TensorOS"
+url: "https://github.com/rgbeast/TensorOS/releases/tag/v0.1.0"
+commit: "9deb01715bc4796bc625d5c5cabecd0236df51f2"
+date-released: "2026-12-30"
 keywords:
   - mathematical physics
   - axiomatic quantum field theory
@@ -35,4 +39,5 @@ preferred-citation:
       affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
       orcid: "https://orcid.org/0000-0002-6106-2673"
   year: 2026
+  url: "https://github.com/rgbeast/TensorOS/releases/download/v0.1.0/paper.pdf"
   notes: "Preprint of 30 December 2026."
